@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Worker Inactive Error: Why Prompt Tools Go Silent</title>
+  <meta name="description" content="A service worker inactive error means your extension's background worker went to sleep. How to diagnose it, fix it, and why AI prompt tools go silent on you.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://promptgenerator.fyi/blog-chrome-extension-service-worker-inactive-error.html">
+  <meta property="og:title" content="Service Worker Inactive Error: Why Prompt Tools Go Silent">
+  <meta property="og:description" content="A service worker inactive error means your extension's background worker went to sleep. How to diagnose it, fix it, and why AI prompt tools go silent on you.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://promptgenerator.fyi/blog-chrome-extension-service-worker-inactive-error.html">
+  <meta property="og:site_name" content="Prompt Helper">
+  <meta property="og:image" content="https://promptgenerator.fyi/og-phg.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Service Worker Inactive Error: Why Prompt Tools Go Silent">
+  <meta name="twitter:description" content="A service worker inactive error means your extension's background worker went to sleep. How to diagnose it, fix it, and why AI prompt tools go silent on you.">
+  <meta name="twitter:image" content="https://promptgenerator.fyi/og-phg.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.7; color: #1a1a2e; background: #f8f9fc; max-width: 760px;
+    margin: 0 auto; padding: 20px; }
+    header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white;
+    padding: 36px 32px; border-radius: 12px; margin-bottom: 32px; }
+    header h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.3;
+    margin-bottom: 10px; color: #ffffff; }
+    .meta { font-size: 0.85rem; opacity: 0.75; color: rgba(255,255,255,0.85); }
+    .intro { font-size: 1.05rem; color: #374151; margin-bottom: 28px; padding: 20px;
+    background: #eef2ff; border-left: 4px solid #4f46e5; border-radius: 0 8px 8px 0; }
+    .key-takeaways { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
+    padding: 18px 22px; margin: 24px 0; }
+    .key-takeaways h3 { margin-top: 0; color: #166534; }
+    .key-takeaways ul { margin: 10px 0 0 20px; }
+    .key-takeaways li { margin-bottom: 6px; font-size: 0.95rem; }
+    h2 { font-size: 1.25rem; color: #1a1a2e; margin: 32px 0 14px; padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb; }
+    h3 { font-size: 1.05rem; color: #3730a3; margin: 22px 0 10px; }
+    p { margin-bottom: 14px; color: #374151; }
+    ul, ol { margin: 14px 0 18px 26px; }
+    li { margin-bottom: 8px; color: #374151; }
+    strong { color: #1a1a2e; }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #1e293b; color: #e2e8f0; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    blockquote { font-style: italic; color: #6b7280; border-left: 3px solid #d1d5db;
+    padding-left: 16px; margin: 20px 0; }
+    .code-block { background: #1e293b; color: #e2e8f0; border-radius: 8px;
+    margin: 20px 0; overflow-x: auto; }
+    .code-block .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #94a3b8; padding: 12px 18px 0; }
+    .code-block pre { margin: 0; padding: 14px 18px 18px; font-size: 0.78rem;
+    line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+    font-family: 'Courier New', monospace; }
+    .before { color: #991b1b; background: #fef2f2; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    .after { color: #166534; background: #f0fdf4; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+    .comparison-box { padding: 16px 18px; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .comparison-box.bad { background: #fef2f2; border-color: #fecaca; }
+    .comparison-box.good { background: #f0fdf4; border-color: #bbf7d0; }
+    .comparison-box ul { margin: 10px 0 0 20px; }
+    .comparison-box li { font-size: 0.92rem; }
+    .cta-box { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #c7d2fe;
+    border-radius: 8px; padding: 20px 22px; margin: 26px 0; }
+    .cta-box h3 { margin-top: 0; }
+    .faq-item { margin-bottom: 24px; background: #f9fafb; padding: 20px 22px;
+    border-radius: 8px; border: 1px solid #e5e7eb; }
+    .faq-item h3 { margin-top: 0; font-size: 1rem; color: #3730a3; }
+    .faq-item p { margin-bottom: 0; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb;
+    font-size: 0.85rem; color: #6b7280; text-align: center; }
+    nav { margin-bottom: 20px; font-size: 0.9rem; }
+    nav a { color: #4f46e5; margin-right: 16px; }
+    @media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Service Worker Inactive Error: Why Prompt Tools Go Silent", "description": "A service worker inactive error means your extension's background worker went to sleep. How to diagnose it, fix it, and why AI prompt tools go silent on you.", "url": "https://promptgenerator.fyi/blog-chrome-extension-service-worker-inactive-error.html", "mainEntityOfPage": {"@id": "https://promptgenerator.fyi/blog-chrome-extension-service-worker-inactive-error.html"}, "image": "https://promptgenerator.fyi/og-phg.png", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "Prompt Helper", "url": "https://promptgenerator.fyi/"}, "publisher": {"@type": "Organization", "name": "Prompt Helper", "url": "https://promptgenerator.fyi"}, "keywords": ["service worker inactive error", "chrome extension service worker inactive", "chrome extension not working after idle", "manifest v3 service worker state", "chrome extension click does nothing"], "articleSection": "Chrome Extensions", "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What causes the service worker inactive error in a Chrome extension?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome stops an extension's background service worker after thirty seconds of inactivity, when a request runs past five minutes, or when a fetch response takes over thirty seconds. The worker is not broken. It is asleep, and every global variable it held was discarded when it went down."}}, {"@type": "Question", "name": "Why does my prompt extension click do nothing after I leave a tab open?", "acceptedAnswer": {"@type": "Answer", "text": "Because the background worker was terminated while you were away. The button still renders, because the content script lives in the page, but the click reaches a worker that no longer holds the state it needs. Chrome wakes it from nothing, so the click is swallowed."}}, {"@type": "Question", "name": "Does reinstalling the extension fix a service worker inactive error?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. A reinstall clears the stale worker state and the extension registers its listeners again from a clean slate. Restarting the browser works the same way, and toggling the extension off and on in the extensions page also forces a fresh registration of every listener."}}, {"@type": "Question", "name": "How can I tell if an extension really has a service worker problem?", "acceptedAnswer": {"@type": "Answer", "text": "Open chrome://extensions, turn on developer mode, and click the service worker link under the extension. If the worker is asleep it starts immediately and shows as active rather than inactive. That console logs why a worker was torn down."}}, {"@type": "Question", "name": "Why do some AI prompt extensions work fine and others go silent?", "acceptedAnswer": {"@type": "Answer", "text": "The difference is what the extension persisted before it went to sleep. In our audit of twelve shipped prompt extensions, ten of the eleven background workers wrote to chrome.storage.local, and only three used chrome.alarms to replace timers. Extensions that persist their state survive the sleep cycle."}}, {"@type": "Question", "name": "Is a service worker inactive error a sign of a malicious extension?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is standard Chrome behaviour that every Manifest V3 extension inherits, and it says nothing about what the extension does with your data. The privacy question is answered by the permissions panel and the extension's own behaviour, not by whether its worker sleeps."}}]}</script>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/pricing.html">Pricing</a>
+  </nav>
+  <header>
+    <h1>Service Worker Inactive Error: Why Prompt Tools Go Silent</h1>
+    <p class="meta">2026-12-01 &middot; 9 min read &middot; Measured on 12 shipped Chrome extensions</p>
+  </header>
+  <main>
+
+<article>
+
+<div class="intro">
+<p><strong>A two star review on the AI Prompt Genius listing opens with the words "error - service worker inactive".</strong> That is the whole complaint. Not a feature request, not a pricing complaint. A platform error string pasted straight into a review box, because the tool gave the user nothing else to work with.</p>
+<p>If you have hit a <strong>service worker inactive error</strong> in a Chrome extension, the symptom is almost always the same: the button is right there, you click it, and nothing happens. This post explains what is happening underneath, how to diagnose it in about a minute, and why prompt extensions differ so sharply in how often they go quiet.</p>
+</div>
+
+<div class="key-takeaways">
+<h3>What this post covers</h3>
+<ul>
+<li>What Chrome does when it stops an extension's background worker, and why your state vanishes</li>
+<li>How to read the real error in under a minute, and what twelve prompt extensions store before they sleep</li>
+</ul>
+</div>
+
+<h2>What the service worker inactive error actually means</h2>
+<p>The service worker inactive error is not a crash, and it is not a bug in your browser. It is Chrome telling you that it deleted an extension's background process on purpose, and that the next time the extension needs to do something, it starts from scratch.</p>
+
+<p>Chrome's own <a href="https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle" target="_blank" rel="noopener">service worker lifecycle documentation</a> is specific: a worker is terminated after thirty seconds of inactivity, if a single request takes longer than five minutes, or if a fetch response takes more than thirty seconds to arrive. And here is the part that matters for prompt tools: when the worker shuts down, every global variable it was holding is gone.</p>
+<p>That documentation puts it plainly: any global variables you set will be lost if the service worker shuts down, so save values to storage instead. The Web Storage API is not available in extension service workers at all. Chrome's <a href="https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers" target="_blank" rel="noopener">Manifest V3 migration guide</a> says the same: persist application states rather than rely on global variables, and replace timers with alarms.</p>
+
+<div class="code-block">
+<div class="label">Chrome's documented termination triggers</div>
+<pre>Trigger                            | What the user sees
+-----------------------------------|----------------------
+30 seconds of inactivity           | Click does nothing
+Request longer than 5 minutes       | Spinner runs forever
+fetch() slower than 30 seconds      | Spinner runs forever
+Worker killed mid-timer            | Timer never fires
+Globals discarded on shutdown      | Extension "forgets" itself</pre>
+</div>
+
+<h2>Why the button works but the click does nothing</h2>
+<p>The most useful detail in the review corpus is what happens right after the error string. Robert Ferrell, who left that two star review on AI Prompt Genius, described the interface state precisely: "Also, when I type "/" I see the selection menu for the saved prompts, but when I click on one of the prompts in the list, nothing happens."</p>
+<p>That is the signature of a cold worker. The menu renders because the selection UI lives in the content script, inside the page, and content scripts are never terminated on this schedule. The click does nothing because the background worker handling it forgot which prompts you saved.</p>
+<p>The same pattern shows up across the category in different words. Snehashis Bhowmick on the Prompt Perfect listing: "It is not working". LaTrece Jones on AI Prompt Genius: "it doesnt work.  It's saying invalid". And on Prompt Helper's own listing, Mariusz Karolkiewicz says simply: "Doesn't work. It does nothing".</p>
+
+<div class="comparison">
+<div class="comparison-box bad">
+<strong>What a broken extension looks like</strong>
+<ul>
+<li>The same click fails every time, on every page</li>
+<li>A visible error that names a feature or a value</li>
+</ul>
+</div>
+<div class="comparison-box good">
+<strong>What a sleeping worker looks like</strong>
+<ul>
+<li>It works immediately, then stops working after you idle</li>
+<li>It works again after a refresh, a restart, or a reinstall</li>
+</ul>
+</div>
+</div>
+
+<p>Search demand for this confusion is real and mostly unfocused: a <a href="https://stackoverflow.com/questions/71724980/chrome-extension-always-show-service-worker-inactive-after-browser-restart-if" target="_blank" rel="noopener">Stack Overflow thread on the error appearing after a browser restart</a>, a <a href="https://groups.google.com/a/chromium.org/g/chromium-extensions/c/1EwnWNuThjE" target="_blank" rel="noopener">Chromium extensions group thread on intermittent inactivity</a>, and a <a href="https://support.google.com/chrome/thread/293843642/service-worker-inactive-error" target="_blank" rel="noopener">Google Chrome community thread</a> on the error by name. None answer it in plain language.</p>
+
+<h2>How to diagnose it in about a minute</h2>
+<p>You do not need to install anything, and you do not need the developer's help. Open <code>chrome://extensions</code>, switch on developer mode, and find the extension. If it has a service worker you will see a link for it. Clicking that link opens the extension's own DevTools console. If the worker was asleep it starts on that click and shows as active rather than inactive.</p>
+<p>The console is the part that matters, because a terminated worker logs why it was torn down rather than the error the user saw on the page. Chrome also reports extension context invalidation, which happens when an extension is reloaded while a page still holds a reference to the old context.</p>
+
+<div class="code-block">
+<div class="label">The one minute diagnostic</div>
+<pre>1. chrome://extensions
+2. Toggle "Developer mode" on
+3. Click the service worker link under your extension
+4. Worker shows as active -> it woke up, retry the click
+5. "Context invalidated" -> reload the tab, then retry
+6. Error in the message handler -> the extension has a bug
+7. Still nothing? Open a fresh tab and retry</pre>
+</div>
+
+<h2>What twelve prompt extensions actually store before they sleep</h2>
+<p>To work out which extensions are structurally vulnerable, we pulled the real shipped packages from Google's own update service, unpacked them, and read the manifest and background service worker source of twelve AI prompt extensions. All twelve are on Manifest V3, eleven run a background worker, and what separates them is how much state they keep in memory, because that is what Chrome discards. Across the eleven workers we counted 299 top-level declarations.</p>
+
+<div class="code-block">
+<div class="label">Top-level declarations in each shipped background service worker</div>
+<pre>Extension                      Service worker   Top-level declarations
+-------------------------------|-----------------|----------------------
+HARPA AI                        yes                     213
+MetaPrompt                      yes                      22
+PrettyPrompt                    yes                      19
+Prompt Helper (PHG)             yes                      16
+Open Prompt Manager             yes                      11
+AI Prompt Genius                yes                       5
+Prompt Notifier                 yes                       5
+Prompt Generator (generic)      yes                       4
+Prompt Perfect                  yes                       3
+ChatGPT Bulk Delete/Export      yes                       1
+ChatsNow                        yes                       0
+Saved Prompts                   no background            0</pre>
+</div>
+
+<p>Look at the spread. HARPA AI keeps two hundred and thirteen top-level declarations in a worker Chrome will delete after thirty seconds of inactivity. ChatsNow keeps none, so it has nothing to lose and nothing to forget. That is a structural fact about who is exposed.</p>
+
+<p>The one star reviews cluster around extensions that quietly do nothing, and one of them is ours. Mariusz Karolkiewicz left "Doesn't work. It does nothing" on Prompt Helper's own <a href="https://chromewebstore.google.com/detail/prompt-helper-gemini/iggefchbkdlmljflfcnhahphoojnimbp" target="_blank" rel="noopener">Chrome Web Store listing</a>. We would rather explain the cause than hide behind a manufactured average.</p>
+
+<p>The storage side is where the good news is. Ten of the eleven workers write to chrome.storage.local, three use chrome.storage.session, and three use chrome.alarms to replace the timers Chrome would otherwise kill. Four reference localStorage, but each sits inside a bundled analytics library wrapped in a try/catch.</p>
+<p>Prompt Helper's own package sits in the middle of that table with sixteen declarations, forty references to chrome.storage.local, and no localStorage references at all. Its usage tracker reads the counters back out of chrome.storage.local on every request instead of trusting an in-memory counter, and treats the backend usage endpoint as the authoritative quota. Its background script listens on chrome.runtime.onConnect for named ports, nulls them on disconnect, and handles the extension context invalidated case explicitly. That is the pattern that survives a sleep cycle.</p>
+<h2>The four fixes, ordered by how long they take</h2>
+<h3>One: reload the tab, not the browser</h3>
+<p>If the worker was torn down mid-message, the page still holds a reference to a context that no longer exists. Reloading the tab rebuilds it and gives the content script a live port again.</p>
+<h3>Two: toggle the extension off and on</h3>
+<p>Turning the extension off and back on in chrome://extensions forces Chrome to re-register its listeners, starting a clean worker. It fixes cases where the extension's own state got wedged.</p>
+<h3>Three: restart the browser</h3>
+<p>A full browser restart clears everything, including wedged state and stale contexts. It is blunt, and it works.</p>
+<h3>Four: reinstall the extension</h3>
+<p>A reinstall clears the worker state completely and re-registers the extension from a clean slate. It is the most thorough fix, but any state stored locally may go with it, so check whether your saved prompts live in browser storage or on a server first.</p>
+<p>There is also a fifth option that costs nothing: use the extension. The thirty second timer only starts once activity stops, so a tool used every few minutes rarely hits the cold worker path. None of these fixes repair the underlying design, they only wake a worker.</p>
+
+<div class="cta-box">
+<h3>If this keeps happening to your prompt tool</h3>
+<p>If you would rather not debug a sleeping worker every morning, <a href="/">Prompt Helper</a> is built to survive the sleep cycle. It persists its quota state to browser storage and reads it back on every request, handles extension context invalidation explicitly, and treats the backend usage endpoint as the source of truth. It works across ChatGPT, Claude, Gemini, Grok and Perplexity, with one click, in place. See the <a href="/pricing.html">pricing page</a> for details.</p>
+</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3>What causes the service worker inactive error in a Chrome extension?</h3><p>Chrome stops an extension's background service worker after thirty seconds of inactivity, when a request runs past five minutes, or when a fetch response takes over thirty seconds. The worker is not broken. It is asleep, and every global variable it held was discarded when it went down.</p></div>
+<div class="faq-item"><h3>Why does my prompt extension click do nothing after I leave a tab open?</h3><p>Because the background worker was terminated while you were away. The button still renders, because the content script lives in the page, but the click reaches a worker that no longer holds the state it needs. Chrome wakes it from nothing, so the click is swallowed.</p></div>
+<div class="faq-item"><h3>Does reinstalling the extension fix a service worker inactive error?</h3><p>Usually, yes. A reinstall clears the stale worker state and the extension registers its listeners again from a clean slate. Restarting the browser works the same way, and toggling the extension off and on in the extensions page also forces a fresh registration of every listener.</p></div>
+<div class="faq-item"><h3>How can I tell if an extension really has a service worker problem?</h3><p>Open chrome://extensions, turn on developer mode, and click the service worker link under the extension. If the worker is asleep it starts immediately and shows as active rather than inactive. That console logs why a worker was torn down.</p></div>
+<div class="faq-item"><h3>Why do some AI prompt extensions work fine and others go silent?</h3><p>The difference is what the extension persisted before it went to sleep. In our audit of twelve shipped prompt extensions, ten of the eleven background workers wrote to chrome.storage.local, and only three used chrome.alarms to replace timers. Extensions that persist their state survive the sleep cycle.</p></div>
+<div class="faq-item"><h3>Is a service worker inactive error a sign of a malicious extension?</h3><p>No. It is standard Chrome behaviour that every Manifest V3 extension inherits, and it says nothing about what the extension does with your data. The privacy question is answered by the permissions panel and the extension's own behaviour, not by whether its worker sleeps.</p></div>
+</div>
+
+<h2>Service worker inactive error: what to do next</h2>
+<p>Here is the short version of the service worker inactive error. Chrome deleted your extension's background worker on purpose, usually after thirty seconds of inactivity, and any state it held in memory went with it. Nothing is broken. The extension just needs waking, and it needs to have saved its state durably.</p>
+<p>So work down the list. Reload the tab first, because it costs two seconds and fixes the largest share of cases. Toggle the extension off and on if that does nothing. Restart the browser before you reinstall.</p>
+<p>And if you are the one building the extension, the fix is not a nudge at all. Persist what you need before the worker sleeps, rebuild it on wake, and replace timers with alarms. Chrome's migration guide says it plainly: since the workers terminate when not in use, persist application states rather than rely on global variables. The difference between a prompt tool that feels reliable and one that goes silent is almost entirely that decision.</p>
+
+</article>
+
+  </main>
+  <footer>
+    <p>&copy; 2026 Prompt Helper &middot; <a href="/">promptgenerator.fyi</a> &middot; <a href="/blog.html">All articles</a></p>
+  </footer>
+</body>
+</html>
