@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Prompts That Actually Work: 8 Rules (2026 Guide)</title>
+  <meta name="description" content="Gemini prompts fail in 8 predictable ways. Learn the rules Google's own prompting guide states, with copy-paste templates, a scoring rubric, and a free tool.">
+  <meta name="author" content="Paul Park">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://promptgenerator.fyi/blog-gemini-prompts-that-actually-work-2026.html">
+  <meta property="og:title" content="Gemini Prompts That Actually Work: 8 Rules (2026 Guide)">
+  <meta property="og:description" content="Gemini prompts fail in 8 predictable ways. Learn the rules Google's own prompting guide states, with copy-paste templates, a scoring rubric, and a free tool.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://promptgenerator.fyi/blog-gemini-prompts-that-actually-work-2026.html">
+  <meta property="og:site_name" content="Prompt Helper">
+  <meta property="og:image" content="https://promptgenerator.fyi/og-phg.png">
+  <meta property="article:published_time" content="2026-12-02T14:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-02T14:00:00+00:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gemini Prompts That Actually Work: 8 Rules (2026 Guide)">
+  <meta name="twitter:description" content="Gemini prompts fail in 8 predictable ways. Learn the rules Google's own prompting guide states, with templates, a scoring rubric, and a free tool.">
+  <meta name="twitter:image" content="https://promptgenerator.fyi/og-phg.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.7; color: #1a1a2e; background: #f8f9fc; max-width: 760px;
+    margin: 0 auto; padding: 20px; }
+    header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white;
+    padding: 36px 32px; border-radius: 12px; margin-bottom: 32px; }
+    header h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.3;
+    margin-bottom: 10px; color: #ffffff; }
+    .meta { font-size: 0.85rem; opacity: 0.75; color: rgba(255,255,255,0.85); }
+    .intro { font-size: 1.05rem; color: #374151; margin-bottom: 28px; padding: 20px;
+    background: #eef2ff; border-left: 4px solid #4f46e5; border-radius: 0 8px 8px 0; }
+    .key-takeaways { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
+    padding: 18px 22px; margin: 24px 0; }
+    .key-takeaways h2 { margin-top: 0; color: #166534; font-size: 1rem; border-bottom: none; padding-bottom: 0; }
+    .key-takeaways ul { margin: 10px 0 0 20px; }
+    .key-takeaways li { margin-bottom: 6px; font-size: 0.95rem; }
+    h2 { font-size: 1.25rem; color: #1a1a2e; margin: 32px 0 14px; padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb; }
+    h3 { font-size: 1.05rem; color: #3730a3; margin: 22px 0 10px; }
+    p { margin-bottom: 14px; color: #374151; }
+    ul, ol { margin: 14px 0 18px 26px; }
+    li { margin-bottom: 8px; color: #374151; }
+    strong { color: #1a1a2e; }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #1e293b; color: #e2e8f0; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    blockquote { font-style: italic; color: #6b7280; border-left: 3px solid #d1d5db;
+    padding-left: 16px; margin: 20px 0; }
+    .code-block { background: #1e293b; color: #e2e8f0; border-radius: 8px;
+    margin: 20px 0; overflow-x: auto; }
+    .code-block .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #94a3b8; padding: 12px 18px 0; }
+    .code-block pre { margin: 0; padding: 14px 18px 18px; font-size: 0.78rem;
+    line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+    font-family: 'Courier New', monospace; }
+    .before { color: #991b1b; background: #fef2f2; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    .after { color: #166534; background: #f0fdf4; padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85rem; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+    .comparison-box { padding: 16px 18px; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .comparison-box.bad { background: #fef2f2; border-color: #fecaca; }
+    .comparison-box.good { background: #f0fdf4; border-color: #bbf7d0; }
+    .comparison-box ul { margin: 10px 0 0 20px; }
+    .comparison-box li { font-size: 0.92rem; }
+    .cta-box { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #c7d2fe;
+    border-radius: 8px; padding: 20px 22px; margin: 26px 0; }
+    .cta-box h3 { margin-top: 0; }
+    .faq-item { margin-bottom: 24px; background: #f9fafb; padding: 20px 22px;
+    border-radius: 8px; border: 1px solid #e5e7eb; }
+    .faq-item h3 { margin-top: 0; font-size: 1rem; color: #3730a3; }
+    .faq-item p { margin-bottom: 0; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb;
+    font-size: 0.85rem; color: #6b7280; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+    th { background: #f3f4f6; color: #1a1a2e; }
+    nav { margin-bottom: 20px; font-size: 0.9rem; }
+    nav a { color: #4f46e5; margin-right: 16px; }
+    @media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://promptgenerator.fyi/blog-gemini-prompts-that-actually-work-2026.html#article",
+      "headline": "Gemini Prompts That Actually Work: 8 Rules (2026 Guide)",
+      "description": "Gemini prompts fail in 8 predictable ways. Learn the rules Google's own prompting guide states, with copy-paste templates, a scoring rubric, and a free tool.",
+      "url": "https://promptgenerator.fyi/blog-gemini-prompts-that-actually-work-2026.html",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://promptgenerator.fyi/blog-gemini-prompts-that-actually-work-2026.html"},
+      "image": "https://promptgenerator.fyi/og-phg.png",
+      "datePublished": "2026-12-02T14:00:00+00:00",
+      "dateModified": "2026-12-02T14:00:00+00:00",
+      "inLanguage": "en-US",
+      "author": {"@type": "Person", "name": "Paul Park"},
+      "publisher": {"@type": "Organization", "name": "Prompt Helper", "url": "https://promptgenerator.fyi", "logo": {"@type": "ImageObject", "url": "https://promptgenerator.fyi/logo.svg"}},
+      "keywords": ["gemini prompts", "gemini ai prompts", "best gemini prompts 2026", "prompt engineering for gemini", "how to write gemini prompts", "google gemini prompting guide"],
+      "articleSection": "AI Prompt Engineering",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://promptgenerator.fyi/blog-gemini-prompts-that-actually-work-2026.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do Gemini prompts give generic answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generic answers come from unspecified gaps. When a prompt does not name the audience, the output format, the length, or the voice, Gemini fills each gap with a safe default, and a default written for everyone reads as generic. Fix the gaps rather than adding adjectives: name the reader, the format, the length, and one example of the tone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many examples should I include in a Gemini prompt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two to three well-chosen examples usually beat one and clearly beat zero. Google's own prompting guide says to always include few-shot examples and notes that prompts without them are likely to be less effective. Keep the structure and formatting of every example identical, because Gemini reads consistency as the pattern you want it to reproduce."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the order of my instructions matter in Gemini?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and the order is not arbitrary. Google's guidance says to place essential constraints, role definitions, and output format requirements at the very beginning of the prompt or system instruction. With a large amount of context, put all of it first and the specific question last, then bridge with a phrase such as based on the information above."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the fastest way to write a better Gemini prompt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Describe the task in plain language and let a generator impose the structure. The work in a strong prompt is not writing, it is deciding the audience, the format, the length, and the voice. A generator that asks for those four things and assembles the rest removes the most common reason a prompt underperforms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Gemini need a different prompting style than ChatGPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The structure rules are shared, but Gemini has specific strengths worth writing to: Google Search grounding for current information, native multimodal input for images, audio, video, and PDFs, and a one million token context window across the current Gemini 4 models. A prompt that names the right Gemini feature gets better results than one written generically for any chatbot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I make Gemini give shorter answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for it explicitly, with a measurable target rather than a vague wish. Google's guidance is that Gemini 3 models give direct and efficient answers by default, so a more conversational response must be requested on purpose. Specify a word count, a format such as five bullets, or a one line summary, and put it in the instructions."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/pricing.html">Pricing</a>
+  </nav>
+  <header>
+    <h1>Gemini Prompts That Actually Work: 8 Rules (2026 Guide)</h1>
+    <p class="meta">2026-12-02 &middot; 11 min read &middot; Sourced from Google's official prompting guide</p>
+  </header>
+  <main>
+
+<article>
+
+<div class="intro">
+<p><strong>Most guides to Gemini prompts on page one are lists.</strong> A hundred templates, forty templates, two hundred and forty free templates. They hand you a phrase to paste and call it done. That is fine until the paste produces another generic paragraph, at which point you have no idea which part of the prompt was wrong.</p>
+<p>This guide takes the opposite approach. Every rule below comes from Google's own <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">prompt design strategies documentation</a> and the current <a href="https://aistudio.google.com/docs/models" target="_blank" rel="noopener">Gemini model documentation</a>, not from a template list. You get the eight failure modes, the rule that fixes each one, a copy-paste template for it, and a way to score your own prompt before you send it.</p>
+</div>
+
+<div class="key-takeaways">
+<h2>What this post covers</h2>
+<ul>
+<li>The eight ways Gemini prompts fail, and the specific rule from Google's guide that fixes each one</li>
+<li>Copy-paste templates built on Google's documented practices, including the XML tag structure and the grounding clause</li>
+<li>A ten-point rubric for scoring a Gemini prompt before you send it</li>
+<li>Which Gemini 4 model to target for which kind of task</li>
+</ul>
+</div>
+
+<h2>Why Gemini prompts fail: the eight failure modes</h2>
+<p>Almost every disappointing Gemini answer traces back to one of eight causes. The first four are structural, meaning the prompt is missing a piece of the specification. The last four are Gemini specific, meaning the prompt ignores something about how the model is actually configured in 2026. Here is the list, and then the rule that fixes each one.</p>
+
+<div class="code-block">
+<div class="label">The eight failure modes at a glance</div>
+<pre>Failure                          Symptom                          Fix
+--------------------------------|---------------------------------|-----------------------
+1. Unspecified audience          "for everyone" prose            Rule 1
+2. No output format              Model picks the format          Rule 2
+3. No few-shot examples          Right task, wrong shape         Rule 3
+4. Instructions buried in context  Model answers the context     Rule 4
+5. Silent default verbosity      Too short or too long           Rule 5
+6. No grounding request          Stale or unverified facts        Rule 6
+7. Vague parameters             Wrong scope, wrong depth        Rule 7
+8. Ignoring the 1M context window  You summarised what it could read  Rule 8</pre>
+</div>
+
+<h2>Rule 1: Name the audience, not the topic</h2>
+<p>The single most common cause of a generic Gemini answer is a prompt that names a topic but not a reader. "Write about remote work" has no audience in it, so Gemini writes for everyone, and writing for everyone always sounds like it is describing your field to someone outside it.</p>
+<p>Google's guidance is blunt about the fix: be precise and direct, and avoid unnecessary or overly persuasive language. A prompt gets precise when it specifies who is on the receiving end. The difference is usually two sentences and it is the difference between usable copy and filler.</p>
+
+<div class="comparison">
+<div class="comparison-box bad">
+<strong>Before: topic only</strong>
+<ul>
+<li>"Write a blog post about remote work."</li>
+<li>No reader, no angle, no format, no length</li>
+<li>Output: a safe 800-word summary</li>
+</ul>
+</div>
+<div class="comparison-box good">
+<strong>After: reader and shape</strong>
+<ul>
+<li>"Write for HR directors at mid-size companies. 900 words, three sections, one stat per section."</li>
+<li>Reader named, length named, structure named</li>
+<li>Output: a draft you can edit</li>
+</ul>
+</div>
+</div>
+
+<p>Our <a href="/blog-how-to-write-better-ai-prompts-20260722.html">general guide to writing better AI prompts</a> covers this principle across models. The Gemini-specific version is that you have to be even more explicit, because the model's default answer is already good enough that vagueness hides longer.</p>
+
+<h2>Rule 2: Specify the output format every time</h2>
+<p>Ask Gemini to create an outline for an essay about hummingbirds and you will get an outline, in whatever shape it felt like. Google's own example demonstrates the problem: because the prompt did not specify a format, the model chose one, and the result was not wrong, just not what you wanted.</p>
+<p>Name the container. JSON, a table with these three columns, five bullets of no more than twelve words each, a single paragraph, an email with a subject line. If you want it machine readable, say JSON and say which fields. If you want prose, say prose and forbid headings.</p>
+
+<div class="code-block">
+<div class="label">Adding an explicit output contract</div>
+<pre>&lt;output_format&gt;
+Return a JSON array. Each element has exactly three keys:
+"title" (string, max 60 characters),
+"summary" (string, max 25 words),
+"score" (integer 1-5).
+No prose before or after the JSON.
+&lt;/output_format&gt;</pre>
+</div>
+
+<p>One detail worth copying from the official guide: it recommends using consistent structure throughout a single prompt, and says XML-style tags such as <code>&lt;context&gt;</code> and <code>&lt;task&gt;</code> or Markdown headings are effective, as long as you pick one format and stick to it. Mixing three conventions in one prompt is the most common cause of inconsistent output.</p>
+
+<h2>Rule 3: Always include examples</h2>
+<p>This is the rule the template lists skip. Google's documentation does not hedge on it: it states that it recommends always including few-shot examples in your prompts, and that prompts without them are likely to be less effective. It goes further, saying you can remove instructions from your prompt if your examples are clear enough in showing the task at hand.</p>
+<p>Two or three examples beat one. And the examples must be structurally identical to each other, because Gemini reads consistency as the pattern to reproduce. The official guide warns that differing structure across examples leaves the model guessing which formatting rule you meant.</p>
+
+<div class="code-block">
+<div class="label">Two examples, identical shape</div>
+<pre>Question: Why is the sky blue?
+Answer: The sky appears blue because of Rayleigh scattering.
+
+Question: What causes earthquakes?
+Answer: Sudden release of energy in the Earth's crust.
+
+Now answer this question in the same format:
+Question: How is snow formed?
+Answer:</pre>
+</div>
+
+<p>If your output is a specific voice, examples beat adjectives. "Make it punchy" is not a specification. Three sample lines in the voice you want are.</p>
+
+<h2>Rule 4: Put the instructions first and the question last</h2>
+<p>When you paste a large document, a codebase, or a transcript into Gemini and then ask your question, you have probably asked it in the wrong order. Google's guidance is specific: for large amounts of context, supply all the context first and place your specific instructions or questions at the very end of the prompt.</p>
+<p>The same guidance tells you to prioritise critical instructions, putting behavioural constraints, role definitions, and output format requirements in the system instruction or at the very beginning of the user prompt. And once the context block ends, bridge it to the question with an explicit transition phrase such as "based on the information above".</p>
+
+<div class="code-block">
+<div class="label">Context first, bridge, question last</div>
+<pre>[ paste the 40-page report here ]
+
+Based on the information above, answer these three questions:
+1. Which recommendation has the highest expected return?
+2. What assumption does that recommendation depend on?
+3. Quote the exact line that supports it.
+
+Answer as a table with columns: Question, Answer, Supporting quote.</pre>
+</div>
+
+<h2>Rule 5: Ask for the verbosity you want, because you will not get it by default</h2>
+<p>Here is the rule most people find counter-intuitive. Google's documentation states that by default Gemini 3 models provide direct and efficient answers, and that if you need a more conversational or detailed response, you must explicitly request it in your instructions.</p>
+<p>So the complaint that "Gemini gives too short an answer" is often correct, and the fix is the opposite of what people assume: do not add fluff to the prompt, add an explicit request for detail. Equally, if you want terse output, specify a word count. A measurable target beats an adjective in both directions.</p>
+
+<div class="comparison">
+<div class="comparison-box bad">
+<strong>Too short</strong>
+<p>"Summarise this in one sentence." The model obeys and you lose the caveats you needed.</p>
+</div>
+<div class="comparison-box good">
+<strong>Scoped</strong>
+<p>"Summarise this in one sentence, then list the two assumptions the summary depends on."</p>
+</div>
+</div>
+
+<h2>Rule 6: Ask for grounding when the answer depends on now</h2>
+<p>Gemini can reach live Google Search results. If your prompt does not ask for grounding, you may get an answer built on a training cutoff that predates the thing you are asking about. The fix is a phrase, and Google's guide suggests asking the model to verify and to cite its sources.</p>
+<p>For time-sensitive work, Google's guidance for Gemini 3 Flash recommends adding a clause to the system instruction so the model accounts for the current date when building search queries, and a separate clause declaring the knowledge cutoff date. For grounding performance, the documented approach is to instruct the model to rely only on facts directly present in the provided context, and to state when the information is not available rather than inferring it.</p>
+
+<div class="code-block">
+<div class="label">Grounding clause that actually gets used</div>
+<pre>Look this up using Google Search and verify anything from 2025 or later.
+Cite the source URL for each factual claim.
+If you cannot verify a specific number, say "approximately" and name the
+source you did find. Do not state a date you did not confirm.</pre>
+</div>
+
+<h2>Rule 7: Define every parameter you use</h2>
+<p>Google's rule here is one line and it catches a lot: explicitly explain any ambiguous terms or parameters. The word "professional", the phrase "quick summary", the label "target audience" all mean something different to you than they do to the model, and the gap between those meanings is where quality is lost.</p>
+<p>The same rule applies to the model you are talking to. Google's current documentation lists the Gemini 4 family with a one million token context window and 64K maximum output across Carbon, Neon, Hydrogen, and Argon. That context window is not a reason to write long prompts, because there is a separate cost to every token you add. Use the window to supply raw material, not to explain yourself at length.</p>
+
+<table>
+<thead><tr><th>Gemini 4 model</th><th>Best at</th><th>Context</th></tr></thead>
+<tbody>
+<tr><td>Gemini 4 Carbon</td><td>Complex software engineering, multimodal knowledge work, scientific reasoning</td><td>1M tokens</td></tr>
+<tr><td>Gemini 4 Neon</td><td>Frontier-level intelligence with fast end-to-end task completion</td><td>1M tokens</td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>Everyday coding and agentic workflows, speed and efficiency</td><td>1M tokens</td></tr>
+<tr><td>Gemini 4 Argon</td><td>Faster responses and lower token spend than Carbon on complex coding and agentic tasks</td><td>1M tokens</td></tr>
+</tbody>
+</table>
+<p>Model details are listed on the <a href="https://aistudio.google.com/docs/models" target="_blank" rel="noopener">AI Studio models page</a>. Google's <a href="https://deepmind.google/models/gemini/" target="_blank" rel="noopener">Gemini model overview</a> covers the wider family. The practical takeaway: pick the model by task, then write the prompt for that task. The same prompt tuned for a reasoning model and a fast model is not the same prompt.</p>
+
+<h2>Rule 8: Stop summarising your inputs</h2>
+<p>The one million token window changes how you should prompt. If you are preparing a 60 page PDF, a repository, or a set of meeting transcripts, the instinct is to summarise them first and paste the summary. That is exactly backwards for this model family. Supply the raw material and let the context window do the work.</p>
+<p>This also connects to the multimodal rule in Google's guide: when you use text, images, audio, or video, treat them as equal-class inputs and make sure your instructions clearly reference each modality as needed. Do not describe an image in text when you can attach it. Do not transcribe audio when you can attach the file. A prompt that says "based on the attached diagram" is stronger than a prompt that paraphrases the diagram badly.</p>
+
+<h2>Score your Gemini prompt before you send it</h2>
+<p>Here is a ten-point rubric. Score a prompt on each line, one point each. A prompt scoring below seven is the prompt that produced the disappointing answer. This is the step the template lists never give you.</p>
+
+<div class="code-block">
+<div class="label">The ten point Gemini prompt rubric</div>
+<pre>1. Named audience or explicitly "no audience"
+2. Output format named (JSON, table, bullets, prose)
+3. Length target given (word count, bullet count, line count)
+4. At least one example, or a clear reason there is none
+5. One consistent structure (XML tags OR Markdown, not both)
+6. Instructions before the context block
+7. Question after the context, with a bridge phrase
+8. Verbosity requested explicitly
+9. Every ambiguous term defined
+10. Grounding requested if the answer depends on current facts
+
+8-10  Send it
+5-7   Fix the zeros before you send it
+0-4    Rewrite it from the template</pre>
+</div>
+
+<p>If you want the same structure applied automatically, the <a href="/gemini-prompt-generator.html">Gemini prompt generator</a> on this site produces a structured prompt from a plain-language description of the task, with the format, length, and voice blocks filled in for you.</p>
+
+<h2>The full template: one prompt, all eight rules</h2>
+<p>Here is everything above assembled into a single structure you can reuse. The tags are the structure Google recommends, and each one exists to close a specific gap.</p>
+
+<div class="code-block">
+<div class="label">Reusable Gemini prompt template</div>
+<pre>&lt;role&gt;
+You are a [specific role with a specific audience].
+&lt;/role&gt;
+
+&lt;context&gt;
+[All background material first. Paste raw documents, code, or images.
+Do not summarise what you can attach.]
+&lt;/context&gt;
+
+&lt;task&gt;
+Based on the information above, [the one specific thing you want].
+&lt;/task&gt;
+
+&lt;output_format&gt;
+[Named format. Word or bullet count. No extra commentary.]
+&lt;/output_format&gt;
+
+&lt;constraints&gt;
+1. [Term you are using] means [your definition, not the generic one].
+2. Use Google Search to verify any claim about [recent period].
+3. Cite the source URL for each factual claim.
+4. If a fact is not in the context and cannot be verified, say so.
+&lt;/constraints&gt;
+
+&lt;examples&gt;
+[Two or three examples, identical structure, showing the target output.]
+&lt;/examples&gt;</pre>
+</div>
+
+<div class="cta-box">
+<h3>Skip the manual assembly</h3>
+<p>Writing the blocks in the right order takes longer than it should, which is why most people never do it. <a href="/">Prompt Helper</a> is a free Chrome extension that takes a rough description of what you want and returns a structured prompt with the role, context, task, format, and constraints blocks already in place, across ChatGPT, Claude, Gemini, Grok, and Perplexity. The free plan gives you 5 enhancements per week, with no sign-up required. You can also try the <a href="/ai-prompt-optimizer.html">prompt optimizer</a> in the browser, or browse the <a href="/library.html">prompt library</a> for templates that already follow this structure.</p>
+</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3>Why do Gemini prompts give generic answers?</h3><p>Generic answers come from unspecified gaps. When a prompt does not name the audience, the output format, the length, or the voice, Gemini fills each gap with a safe default, and a default written for everyone reads as generic. Fix the gaps rather than adding adjectives: name the reader, the format, the length, and one example of the tone.</p></div>
+<div class="faq-item"><h3>How many examples should I include in a Gemini prompt?</h3><p>Two to three well-chosen examples usually beat one and clearly beat zero. Google's own prompting guide says to always include few-shot examples and notes that prompts without them are likely to be less effective. Keep the structure and formatting of every example identical, because Gemini reads consistency as the pattern you want it to reproduce.</p></div>
+<div class="faq-item"><h3>Does the order of my instructions matter in Gemini?</h3><p>Yes, and the order is not arbitrary. Google's guidance says to place essential constraints, role definitions, and output format requirements at the very beginning of the prompt or system instruction. With a large amount of context, put all of it first and the specific question last, then bridge with a phrase such as based on the information above.</p></div>
+<div class="faq-item"><h3>What is the fastest way to write a better Gemini prompt?</h3><p>Describe the task in plain language and let a generator impose the structure. The work in a strong prompt is not writing, it is deciding the audience, the format, the length, and the voice. A generator that asks for those four things and assembles the rest removes the most common reason a prompt underperforms.</p></div>
+<div class="faq-item"><h3>Does Gemini need a different prompting style than ChatGPT?</h3><p>The structure rules are shared, but Gemini has specific strengths worth writing to: Google Search grounding for current information, native multimodal input for images, audio, video, and PDFs, and a one million token context window across the current Gemini 4 models. A prompt that names the right Gemini feature gets better results than one written generically for any chatbot.</p></div>
+<div class="faq-item"><h3>How do I make Gemini give shorter answers?</h3><p>Ask for it explicitly, with a measurable target rather than a vague wish. Google's guidance is that Gemini 3 models give direct and efficient answers by default, so a more conversational response must be requested on purpose. Specify a word count, a format such as five bullets, or a one line summary, and put it in the instructions.</p></div>
+</div>
+
+<h2>Gemini prompts that actually work: what to do next</h2>
+<p>The short version of how to write Gemini prompts that work is that the template lists on page one are skipping the part that matters. Eight rules, and every one of them is documented by Google rather than invented by a content farm. Name the reader. Name the format. Name the length. Show an example. Put the instructions before the context and the question after it. Ask for the verbosity you want. Ask for grounding when the facts are recent. Define your own terms. And stop summarising what the model can read for itself.</p>
+<p>Score your next prompt against the ten point rubric before you send it. If it lands below seven, the answer you get back will explain itself.</p>
+<p>And if you would rather not assemble the blocks by hand every time, the <a href="/">Prompt Helper extension</a> does it in one click for Gemini, ChatGPT, Claude, Grok, and Perplexity alike. See the <a href="/pricing.html">pricing page</a> for what the free and Pro plans include.</p>
+
+</article>
+
+  </main>
+  <footer>
+    <p>&copy; 2026 Prompt Helper &middot; <a href="/">promptgenerator.fyi</a> &middot; <a href="/blog.html">All articles</a></p>
+  </footer>
+</body>
+</html>
