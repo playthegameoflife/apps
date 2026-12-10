@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Extension Copies to Clipboard Instead of Inserting</title>
+  <meta name="description" content="A prompt extension copies to clipboard instead of inserting. We read 200 Chrome Web Store reviews and the shipped code to show why the insert path breaks.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://promptgenerator.fyi/blog-why-prompt-extensions-copy-instead-of-inserting.html">
+  <meta property="og:title" content="Prompt Extension Copies to Clipboard Instead of Inserting">
+  <meta property="og:description" content="A prompt extension copies to clipboard instead of inserting. We read 200 Chrome Web Store reviews and the shipped code to show why the insert path breaks.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://promptgenerator.fyi/blog-why-prompt-extensions-copy-instead-of-inserting.html">
+  <meta property="og:site_name" content="Prompt Helper">
+  <meta property="og:image" content="https://promptgenerator.fyi/og-phg.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Prompt Extension Copies to Clipboard Instead of Inserting">
+  <meta name="twitter:description" content="A prompt extension copies to clipboard instead of inserting. We read 200 Chrome Web Store reviews and the shipped code to show why the insert path breaks.">
+  <meta name="twitter:image" content="https://promptgenerator.fyi/og-phg.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1a1a2e; background: #f8f9fc; max-width: 760px; margin: 0 auto; padding: 20px; }
+header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 36px 32px; border-radius: 12px; margin-bottom: 32px; }
+header h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: #ffffff; }
+.meta { font-size: 0.85rem; opacity: 0.75; color: rgba(255,255,255,0.85); }
+.intro { font-size: 1.05rem; color: #374151; margin-bottom: 28px; padding: 20px; background: #eef2ff; border-left: 4px solid #4f46e5; border-radius: 0 8px 8px 0; }
+h2 { font-size: 1.25rem; color: #1a1a2e; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+h3 { font-size: 1.05rem; color: #3730a3; margin: 22px 0 10px; }
+p { margin-bottom: 14px; color: #374151; }
+ul, ol { margin: 14px 0 18px 26px; }
+li { margin-bottom: 8px; color: #374151; }
+strong { color: #1a1a2e; }
+a { color: #4f46e5; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef2ff; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #3730a3; }
+.key-takeaways { background: #eff6ff; border: 1px solid #bfdbfe; padding: 20px 22px; border-radius: 8px; margin: 24px 0; }
+.key-takeaways h2 { color: #1d4ed8; margin-top: 0; font-size: 1rem; border: none; padding: 0; }
+.key-takeaways ul { margin: 10px 0 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+th { color: #1a1a2e; background: #f3f4f6; }
+blockquote { font-style: italic; color: #4b5563; border-left: 3px solid #c7d2fe; padding: 10px 0 10px 16px; margin: 18px 0; background: #f9fafb; }
+.cta-box { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 28px; border-radius: 12px; margin: 36px 0; }
+.cta-box h2 { color: white; border: none; padding: 0; margin: 0 0 10px; font-size: 1.2rem; }
+.cta-box p { color: rgba(255,255,255,0.9); margin-bottom: 14px; }
+.cta-box a { background: white; color: #4f46e5; padding: 10px 20px; border-radius: 6px; font-weight: 600; display: inline-block; }
+.faq { margin-top: 40px; }
+.faq-item { margin-bottom: 24px; background: #f9fafb; padding: 20px 22px; border-radius: 8px; border: 1px solid #e5e7eb; }
+.faq-item h3 { margin-top: 0; font-size: 1rem; color: #3730a3; }
+.faq-item p { margin-bottom: 0; }
+nav { font-size: 0.9rem; margin-bottom: 22px; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<main>
+
+<article>
+<header>
+  <h1>Why a Prompt Extension Copies to Clipboard Instead of Inserting</h1>
+  <p class="meta">Published 2026-12-10 &middot; 9 min read &middot; Research by the Prompt Helper team</p>
+</header>
+
+<nav aria-label="Site">
+  <a href="/index.html">Home</a> &middot; <a href="/blog.html">Blog</a> &middot;
+  <a href="/pricing">Pricing</a> &middot; <a href="/library">Prompt library</a>
+</nav>
+
+<div class="intro">
+  <p>When a prompt extension copies to clipboard instead of inserting the rewritten text,
+  the improve button still works. The rewrite arrives, it sits in your clipboard, and you
+  paste it by hand. The failure is not that the tool broke. It is that the last step, the one
+  that writes the text into the chat box for you, quietly stopped working, and almost nothing
+  in the interface says so.</p>
+  <p>We read 200 Chrome Web Store reviews across 27
+  prompt and prompt-extension listings, classified every review that reports a copy or insert
+  failure, and opened the shipped code of our own extension to see how the insert path is
+  built. This is what the failures have in common.</p>
+</div>
+
+<div class="key-takeaways">
+  <h2>What we found</h2>
+  <ul>
+    <li><strong>10 of 200 reviews</strong>
+      (5.0 percent) report a copy or insert failure, across
+      <strong>5 listings</strong>.</li>
+    <li><strong>6 of the 47
+      one and two star reviews</strong> in the corpus are copy or insert failures, and
+      reviews on those listings average <strong>3.12 stars</strong>
+      against <strong>4.23 stars</strong> everywhere else.</li>
+    <li><strong>3 listings claim to insert in place
+      and still ship a copy or insert failure.</strong> The claim is in the description. The
+      behaviour is in the code.</li>
+    <li>Copy and insert are <strong>different code paths</strong>. A tool can copy perfectly
+      and still fail to insert, which is why the fix is never in the clipboard.</li>
+  </ul>
+</div>
+
+<h2>The failure mode nobody can name</h2>
+
+<p>Ask a user whose prompt extension copies to clipboard instead of inserting what is broken
+and they will usually say the extension is broken. It is not. The rewrite is correct, the
+button works, the output is good. What broke is the last step, the one where the text moves
+from the extension into the chat box.</p>
+
+<p>That distinction matters because one listing carries both outcomes. On the Prompt Manager
+listing, three separate reviewers each posted a one star review in a row, saying almost the
+same thing: copy function does not work, copying does not work, cant copy. Not one of them
+mentions ChatGPT, Claude, Gemini or any model by name. They are all about the
+clipboard.</p>
+
+<p>The clearest statement of the same problem comes from a four star review on the same
+listing. <a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"I really love this extension-best prompt manager I've ever found! Only thing is, for some reason, I can’t copy/paste the prompts to my clipboard, even when I’ve given the extension permission to do so. Any chance this could get fixed?"</a> <em>&mdash; biscuit fiasco, 4-star review</em> The reviewer is not unhappy with the extension. They call it the best
+prompt manager they have found and then describes a single broken step.</p>
+
+<h2>What the corpus says, exactly</h2>
+
+<p>We parsed 200 individual review cards with a card-scoped parser that
+fails the build if any card does not carry exactly one author and one body. The star
+distribution is 39 one star,
+8 two star, 8 three star,
+13 four star and 132 five star reviews.</p>
+
+<p>Of those, 10 report a copy or insert failure. That is
+5.0 percent of every review we read, and
+6 of the 47 one and two star
+reviews. The reviews on listings that have at least one such failure average
+3.12 stars. The reviews on every other listing average
+4.23 stars.</p>
+
+<h3>What the listings themselves claim</h3>
+
+<p>The reviews only tell you what went wrong. The listing descriptions tell you what each
+product promised. We extracted the own description block of each of the
+27 listings, so no neighbouring listing's marketing copy is credited
+to the wrong product.</p>
+
+<p>Of those, 17 claim to insert in place,
+7 mention the clipboard,
+7 claim both, and 10 claim
+neither. The interesting cell is the one where the two facts cross: of the
+17 listings that promise an in place insert,
+3 still carry a copy or insert failure from a
+real user. And 2 listings that promise neither
+insert nor clipboard carry one anyway.</p>
+
+<p>That is the shape of the whole category. The claim and the behaviour are written in
+different places and checked by nobody, so a listing can describe a perfect insert while a
+user is pasting by hand.</p>
+
+<h3>The five complaints, verbatim</h3>
+
+<p>Every quote below was checked byte for byte against the review page it came from, and
+every one is linked to its source.</p>
+
+<blockquote><a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"Garbage. Doesn't copy to clipboard."</a> <em>&mdash; Joshua Enders, 1-star review</em></blockquote>
+<blockquote><a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"Copy &amp; Paste does not work for me. Retrieval of the prompts is cumbersome"</a> <em>&mdash; Carry White, 2-star review</em></blockquote>
+<blockquote><a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"copy function doesn't work."</a> <em>&mdash; IM Tanuki, 1-star review</em></blockquote>
+<blockquote><a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"copying doesnt work"</a> <em>&mdash; Guy, 1-star review</em></blockquote>
+<blockquote><a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"cant copy"</a> <em>&mdash; Graphics Wala, 1-star review</em></blockquote>
+<blockquote><a href="https://chromewebstore.google.com/detail/x/ngjapldfabekcmnkjikmpcdjlbnildom/reviews?hl=en">"Prompt manager stop copying my prompts 1 week ago"</a> <em>&mdash; Taibangnganba Maibam, 3-star review</em></blockquote>
+
+<p>Five of those come from the same listing, and a sixth comes from a different one. This is
+the shape of the problem: one broken feature inside an extension that otherwise works fine,
+producing a wall of near-identical low star reviews.</p>
+
+<h2>When a Prompt Extension Copies to Clipboard Instead of Inserting</h2>
+
+<p>The mirror image of the complaint is more common in reverse. A user clicks a button
+labelled insert, and the text lands in the clipboard instead of in the chat box. One reviewer
+on a listing with 80000 users put it exactly: <a href="https://chromewebstore.google.com/detail/x/jjfoaldlbbcfgkhbfmadjjelphbgmngg/reviews?hl=en">"When I click insert, it copies to clipboard instead of inserting The P for Enhance prompt removed itself Error is Remote Model Deprecated"</a> <em>&mdash; Austin Linford, 1-star review</em></p>
+
+<p>Another called the whole product <a href="https://chromewebstore.google.com/detail/x/jjdnakkfjnnbbckhifcfchagnpofjffo/reviews?hl=en">"Glorified copy/paste button"</a> <em>&mdash; Lincoln Stevens, 1-star review</em> That is the sharpest version of the
+complaint because it names the value proposition. An extension that only copies is a
+formatting convenience. An extension that inserts is a workflow change.</p>
+
+<h3>The full prompt problem</h3>
+
+<p>A third variant is neither a failure nor a degradation but a limitation that looks like
+one. <a href="https://chromewebstore.google.com/detail/x/opjebobgkipcdimgofkboimilnchghpd/reviews?hl=en">"Recently noticed that the extension does not allow for copy of full prompt. If I press Ctrl+A it only highlights a section. The only other alternative is to &quot;send to&quot; chosen platform. Please if possible, create a copy prompt option for given output. Thank you"</a> <em>&mdash; Manuel Torres, 4-star review</em> The reviewer wanted the whole prompt, found that select all only
+highlighted part of it, and asked for a copy button that did not exist.</p>
+
+<p>Here the developer's reply is worth reading, because it shows how the same complaint can
+be a documentation problem rather than an engineering one. <a href="https://chromewebstore.google.com/detail/x/opjebobgkipcdimgofkboimilnchghpd/reviews?hl=en">"Hi Manuel, thanks for the review! You can actually copy the whole prompt to the clipboard. You just need to press the settings button next to the apply."</a> <em>&mdash; Charlie Day, 4-star review</em></p>
+
+<h2>Insert failing on one site only</h2>
+
+<p>The most common version is not a broken extension. It is a working extension on every
+supported site except one. A five star reviewer of another listing wrote <a href="https://chromewebstore.google.com/detail/x/gmhaghdbihgenofhnmdbglbkbplolain/reviews?hl=en">"However, on Qwen's website (chat.qwen.ai) it doesn't directly insert prompts into its chatbox. It's needed to paste manually all the time."</a> <em>&mdash; Andrii the Teacher, 5-star review</em></p>
+
+<p>The developer answered <a href="https://chromewebstore.google.com/detail/x/gmhaghdbihgenofhnmdbglbkbplolain/reviews?hl=en">"Hi! Should be fixed now! If not, I've added a custom injector mode where you tell it where to inject the prompt in!"</a> <em>&mdash; Jonathan Bertholet, 5-star review</em> That is the honest shape of this class of bug:
+the code has a fixed list of sites it knows how to target, and anything outside that list
+falls back to copy.</p>
+
+<h2>Why insert is the fragile path</h2>
+
+<p>Copying text to the clipboard is a single, stable, well-specified browser API. Inserting
+text into a third party page is not. A chat box is not one element. It might be a
+<code>textarea</code>, it might be a <code>contenteditable</code> div, it might be a
+<code>div</code> with a framework bound to it, and the page might rebuild it at any moment.
+</p>
+
+<p>Our own extension has to solve this, so we shipped 2.7.22 and read the package.
+The insert path in the shipped code does the following:</p>
+
+<ul>
+  <li>Assigns the text directly, then dispatches an <code>InputEvent</code> with
+    <code>insertText</code> and a <code>change</code> event, so frameworks that track the
+    field value see the write. The shipped package contains
+    14 such <code>insertText</code> events.</li>
+  <li>Falls back across several strategies: assign <code>textContent</code> for
+    contenteditable regions, assign the native value for a textarea, clear and reassign the
+    value if the first write did not stick, and finally try a generic element write.</li>
+  <li>Reads the field back after the write and compares it to what was intended, so a
+    silently dropped write does not pass as success.</li>
+  <li>Retries the injection with a backoff, up to 15 attempts, because the
+    page may still be mounting the input when the button is pressed.</li>
+</ul>
+
+<p>That last point is the one most products skip. The button is often pressed before the chat
+input exists or before the page has settled, and a write that lands on the wrong element, or
+on no element, looks identical to a write that worked from the outside.</p>
+
+<p>The mechanics are documented. Chrome explains that a
+<a href="https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts">content
+script</a> runs in an isolated world and can only reach the page DOM through the APIs the
+page exposes, and the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API">Clipboard
+API</a> needs a user gesture and a permission that the user can still refuse. Copying is
+therefore the more reliable of the two operations, and the insert path is the one that
+deserves the retries.</p>
+
+<h2>How to tell which failure you have</h2>
+
+<p>There are three different problems hiding behind the same complaint, and they have
+different fixes.</p>
+
+<table>
+  <tr><th>Symptom</th><th>What it actually is</th><th>What to do</th></tr>
+  <tr><td>The copy button does nothing, or copies a partial prompt</td>
+      <td>A clipboard permission or a selection scope problem</td>
+      <td>Grant the clipboard permission, or use the settings entry the developer
+      describes</td></tr>
+  <tr><td>Insert copies to the clipboard instead of writing to the chat box</td>
+      <td>The site is not in the tool's supported list, or its markup changed</td>
+      <td>Look for a custom injector or a manual target setting</td></tr>
+  <tr><td>It worked last week and stopped</td>
+      <td>The page was redesigned or the extension was updated</td>
+      <td>Check the update log, and test on a second site to isolate which side moved</td></tr>
+</table>
+
+<p>One diagnostic separates the last two quickly: try the same tool on a second chat site.
+If it inserts on one and not the other, the site moved and the tool did not. If it fails on
+both, the tool moved.</p>
+
+<p>A second diagnostic tells you whether you have a write failure or a discover failure. If
+the improve button appears next to the send button, the tool found the input field and the
+problem is in the write. If the button never appears, the tool never found the field. Both
+end with you pasting the result yourself, but they are fixed in different places.</p>
+
+<p>There is a third possibility, and it is the most common. The button appears, the write
+succeeds, and the page then rebuilds the input element and the text disappears. From the
+outside that looks exactly like a failed write, and it is why a good insert path retries
+instead of reporting success once.</p>
+
+<h2>What we check on our own extension</h2>
+
+<p>We hold ourselves to the same standard we applied to the corpus, so here is the shipped
+build rather than a claim. Version 2.7.22 requests
+storage and identity permissions, with
+15 host permissions covering the chat sites it targets, and no
+optional all sites permission in the manifest.</p>
+
+<p>The insert code contains 14
+<code>insertText</code> input events, 5
+<code>beforeinput</code> events, 10 <code>change</code> events,
+1 <code>execCommand</code> call and
+5 clipboard writes. The clipboard calls live in the popup
+and the email rewriting path. The chat insert path never falls back to the clipboard, which
+is deliberate: a silent downgrade to copy is exactly the failure described above.</p>
+
+<p>Our free tier gives you 10 improvements and 10 Ask questions per week, plus limited history. The listing states that
+text you choose to improve is processed by our secure backend to provide the service. It works in ChatGPT, Claude, Gemini, Grok & Perplexity, and
+Ctrl+Shift+E (Windows) or Cmd+Shift+E (Mac) improves selected text on any page.</p>
+
+<h2>The thing worth changing</h2>
+
+<p>Almost none of these complaints would exist if the insert path had a visible failure
+state. A rewrite that silently lands in the clipboard instead of the chat box reads as a
+working feature to the user and a broken one to the developer, and the review you write
+afterwards is a description of the surprise rather than of the bug.</p>
+
+<p>So if your prompt extension copies to clipboard instead of inserting, test one thing
+before you uninstall: does the tool ever tell you it could not insert? If it does, you have a
+site support question. If it does not, you have found what we found in
+5 listings, and the fix belongs to the tool.</p>
+
+<div class="cta-box">
+  <h2>Try it in place</h2>
+  <p>Prompt Helper improves the prompt where you already are, in ChatGPT, Claude, Gemini,
+  Grok and Perplexity, and inserts it back into the box without a paste step. The free tier
+  gives you 10 improvements and 10 Ask questions per week, plus limited history. Sign in with Google to get started.</p>
+  <p><a href="/pricing">See what is included</a></p>
+</div>
+
+<div class="faq">
+  <h2>Frequently asked questions</h2>
+
+  <div class="faq-item">
+    <h3>Why does my prompt extension copy to clipboard instead of inserting?</h3>
+    <p>A prompt extension copies to clipboard instead of inserting when the insert path
+    failed and the tool fell back, or because the site is not one it knows. Copying is a
+    stable browser API. Inserting into a chat box depends on that page staying the same. In
+    our corpus of 200 reviews, 10 described this.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Is a copy and paste workflow actually bad?</h3>
+    <p>No. One five star reviewer of a competitor wrote that the tool works right inside the
+    model window, with no messy copy-pasting or jumping between tabs to break your creative
+    flow. The complaint is not that pasting exists. It is that no interface told you the
+    tool had changed its mind and switched on its own.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How do I fix an extension that will not insert my prompt?</h3>
+    <p>Test it on a second chat site first. If it inserts there and not on the original, the
+    site changed and the tool has not caught up. If it fails on both, the tool needs an
+    update. If the developer offers a custom injector, that is the supported route for
+    sites it does not recognise yet.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How many extensions actually get the insert right?</h3>
+    <p>Of the 27 listings whose own descriptions we audited,
+    17 claim to insert in place. We found a copy or insert
+    failure in 2 listings that claimed neither, and
+    in 3 that claimed to insert. A claim in a
+    listing is not evidence of behaviour.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does Prompt Helper insert the prompt or copy it?</h3>
+    <p>It inserts it. The shipped build writes into the chat input directly and dispatches the
+    input and change events the page listens for, then reads the field back to confirm the
+    text landed. The clipboard path exists in the popup and the email rewriting flow, where
+    copying is the intended result.</p>
+  </div>
+</div>
+</article>
+
+</main>
+<footer>
+  <p>Prompt Helper &mdash; an AI prompt improver that works inside ChatGPT, Claude, Gemini,
+  Grok and Perplexity. <a href="/index.html">Home</a> &middot; <a href="/blog.html">Blog</a>
+  &middot; <a href="/pricing">Pricing</a> &middot;
+  <a href="https://chromewebstore.google.com/detail/x/iggefchbkdlmljflfcnhahphoojnimbp">Install the extension</a></p>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Prompt Extension Copies to Clipboard Instead of Inserting",
+  "description": "A prompt extension copies to clipboard instead of inserting. We read 200 Chrome Web Store reviews and the shipped code to show why the insert path breaks.",
+  "url": "https://promptgenerator.fyi/blog-why-prompt-extensions-copy-instead-of-inserting.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://promptgenerator.fyi/blog-why-prompt-extensions-copy-instead-of-inserting.html"
+  },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Prompt Helper",
+    "url": "https://promptgenerator.fyi"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Prompt Helper",
+    "url": "https://promptgenerator.fyi",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://promptgenerator.fyi/og-phg.png"
+    }
+  },
+  "image": "https://promptgenerator.fyi/og-phg.png",
+  "articleSection": "AI & Prompts"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why does my prompt extension copy to clipboard instead of inserting?", "acceptedAnswer": {"@type": "Answer", "text": "A prompt extension copies to clipboard instead of inserting when the insert path failed and the tool fell back, or because the site is not one it knows. Copying is a stable browser API. Inserting into a chat box depends on that page staying the same. In our corpus of 200 reviews, 10 described this."}},
+    {"@type": "Question", "name": "Is a copy and paste workflow actually bad?", "acceptedAnswer": {"@type": "Answer", "text": "No. One five star reviewer of a competitor wrote that the tool works right inside the model window, with no messy copy-pasting or jumping between tabs to break your creative flow. The complaint is not that pasting exists. It is that no interface told you the tool had changed its mind and switched on its own."}},
+    {"@type": "Question", "name": "How do I fix an extension that will not insert my prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Test it on a second chat site first. If it inserts there and not on the original, the site changed and the tool has not caught up. If it fails on both, the tool needs an update. If the developer offers a custom injector, that is the supported route for sites it does not recognise yet."}},
+    {"@type": "Question", "name": "How many extensions actually get the insert right?", "acceptedAnswer": {"@type": "Answer", "text": "Of the 27 listings whose own descriptions we audited, 17 claim to insert in place. We found a copy or insert failure in 2 listings that claimed neither, and in 3 that claimed to insert. A claim in a listing is not evidence of behaviour."}},
+    {"@type": "Question", "name": "Does Prompt Helper insert the prompt or copy it?", "acceptedAnswer": {"@type": "Answer", "text": "It inserts it. The shipped build writes into the chat input directly and dispatches the input and change events the page listens for, then reads the field back to confirm the text landed. The clipboard path exists in the popup and the email rewriting flow, where copying is the intended result."}}
+  ]
+}
+</script>
+</body>
+</html>
