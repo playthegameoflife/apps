@@ -290,6 +290,12 @@
       "slug": "blog-why-prompt-extensions-copy-instead-of-inserting",
       "primary_keyword": "prompt extension copies to clipboard instead of inserting",
       "published": "2026-12-10"
+    },
+    {
+      "slug": "blog-prompt-enhancer-changes-language-to-english-2026",
+      "primary_keyword": "prompt enhancer changes your language to english",
+      "published": "2026-12-11",
+      "angle": "Language-silent instruction templates - enhancers with no keep-the-language rule rewrite non-English prompts into English; 4 real CWS reviews + GitHub issue + live 4-style Spanish test"
     }
   ]
 }
