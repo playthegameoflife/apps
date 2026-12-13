@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free AI Prompts: Do They Obey Their Own Rules?</title>
-  <meta name="description" content="We tested 46 free AI prompts from the largest open-source library against their own output rules. Only 39% passed. Here is what failed and the one-line fix.">
+  <meta name="description" content="We tested 54 free AI prompts from the largest open-source library against their own output rules. Only 33% passed. Here is what failed and the one-line fix.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://promptgenerator.fyi/blog-free-ai-prompts-do-they-obey-their-own-rules.html">
   <meta property="og:title" content="Free AI Prompts: Do They Obey Their Own Rules?">
-  <meta property="og:description" content="We tested 46 free AI prompts from the largest open-source library against their own output rules. Only 39% passed. Here is what failed and the one-line fix.">
+  <meta property="og:description" content="We tested 54 free AI prompts from the largest open-source library against their own output rules. Only 33% passed. Here is what failed and the one-line fix.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://promptgenerator.fyi/blog-free-ai-prompts-do-they-obey-their-own-rules.html">
   <meta property="og:site_name" content="Prompt Helper">
   <meta property="og:image" content="https://promptgenerator.fyi/og-phg.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free AI Prompts: Do They Obey Their Own Rules?">
-  <meta name="twitter:description" content="We tested 46 free AI prompts from the largest open-source library against their own output rules. Only 39% passed. Here is what failed and the one-line fix.">
+  <meta name="twitter:description" content="We tested 54 free AI prompts from the largest open-source library against their own output rules. Only 33% passed. Here is what failed and the one-line fix.">
   <meta name="twitter:image" content="https://promptgenerator.fyi/og-phg.png">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -63,8 +63,8 @@ blockquote { font-style: italic; color: #6b7280; border-left: 3px solid #d1d5db;
 footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 0.85rem; color: #6b7280; text-align: center; }
 @media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } header h1 { font-size: 1.3rem; } }
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free AI Prompts: Do They Obey Their Own Rules?", "description": "We tested 46 free AI prompts from the largest open-source library against their own output rules. Only 39% passed. Here is what failed and the one-line fix.", "url": "https://promptgenerator.fyi/blog-free-ai-prompts-do-they-obey-their-own-rules.html", "mainEntityOfPage": "https://promptgenerator.fyi/blog-free-ai-prompts-do-they-obey-their-own-rules.html", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Prompt Helper Gemini", "url": "https://promptgenerator.fyi/"}, "publisher": {"@type": "Organization", "name": "Prompt Helper Gemini", "url": "https://promptgenerator.fyi/", "logo": {"@type": "ImageObject", "url": "https://promptgenerator.fyi/og-phg.png"}}, "image": "https://promptgenerator.fyi/og-phg.png", "inLanguage": "en"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are free AI prompts actually free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Free means no payment, not no limits. Most free prompt libraries publish every prompt where you can copy it, and what you pay is time: finding one, adapting it, and discovering it does not fit. The library we measured publishes 3,259 rows and stays open source, so nothing sits behind a subscription. Judge it by checkable rules, not size."}}, {"@type": "Question", "name": "Why do so many free AI prompts miss their own output rules?", "acceptedAnswer": {"@type": "Answer", "text": "Because most prompts describe a role and a task, then leave the shape of the answer to the model. In our test the as-published arm kept the deliverable clean almost every time but broke its own format rule in 28 of 46 cases. The failures were overruns, not noise: median sentence overshoot 17 sentences, median line overshoot 30 lines."}}, {"@type": "Question", "name": "How do you make a free prompt actually follow its format rule?", "acceptedAnswer": {"@type": "Answer", "text": "Add one output contract line at the end of the prompt. In our test that line moved compliance from 39% to 85%, a gain of 46 percentage points, because it restates the rule where the model reads last. You do not need a better prompt or a longer template. You need the rule moved to a closing instruction."}}, {"@type": "Question", "name": "Are paid prompt libraries worth the subscription instead?", "acceptedAnswer": {"@type": "Answer", "text": "That is the wrong comparison. A subscription buys more prompts and better curation, but it does not make a prompt obey its own rules, because the format instruction still has to be written by someone. The cheapest fix is free: append the output contract yourself. If you want a bigger curated set, compare libraries on curation and hosting, not compliance."}}, {"@type": "Question", "name": "How many free prompts should I keep for my own use?", "acceptedAnswer": {"@type": "Answer", "text": "Keep fewer than you think and cut the ones that never fit. Our corpus held 3,259 prompts across three types and 303 were developer-facing, leaving 2541 general text prompts. Most people need a dozen that match recurring jobs; the rest is search overhead. Build your own short list of the prompts that earned their place."}}, {"@type": "Question", "name": "What is the fastest way to test whether a prompt follows its rules?", "acceptedAnswer": {"@type": "Answer", "text": "Write the rule as something you can count. Words, sentences, lines, bullets and characters are all checkable in a second. Our harness scored 46 prompts twice, once as published and once with a contract line, a 46 point swing. If you cannot count the rule, you cannot tell whether the prompt worked. Vague free prompts feel random for that reason."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free AI Prompts: Do They Obey Their Own Rules?", "description": "We tested 54 free AI prompts from the largest open-source library against their own output rules. Only 33% passed. Here is what failed and the one-line fix.", "url": "https://promptgenerator.fyi/blog-free-ai-prompts-do-they-obey-their-own-rules.html", "mainEntityOfPage": "https://promptgenerator.fyi/blog-free-ai-prompts-do-they-obey-their-own-rules.html", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Prompt Helper Gemini", "url": "https://promptgenerator.fyi/"}, "publisher": {"@type": "Organization", "name": "Prompt Helper Gemini", "url": "https://promptgenerator.fyi/", "logo": {"@type": "ImageObject", "url": "https://promptgenerator.fyi/og-phg.png"}}, "image": "https://promptgenerator.fyi/og-phg.png", "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are free AI prompts actually free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Free means no payment, not no limits. Most free prompt libraries publish every prompt where you can copy it, and what you pay is time: finding one, adapting it, and discovering it does not fit. The library we measured publishes 3,259 rows and stays open source, so nothing sits behind a subscription. Judge it by checkable rules, not size."}}, {"@type": "Question", "name": "Why do so many free AI prompts miss their own output rules?", "acceptedAnswer": {"@type": "Answer", "text": "Because most prompts describe a role and a task, then leave the shape of the answer to the model. In our test the as-published arm kept the deliverable clean almost every time but broke its own format rule in 36 of 54 cases. The failures were overruns, not noise: median sentence overshoot 28 sentences, median line overshoot 30 lines."}}, {"@type": "Question", "name": "How do you make a free prompt actually follow its format rule?", "acceptedAnswer": {"@type": "Answer", "text": "Add one output contract line at the end of the prompt. In our test that line moved compliance from 33% to 87%, a gain of 54 percentage points, because it restates the rule where the model reads last. You do not need a better prompt or a longer template. You need the rule moved to a closing instruction."}}, {"@type": "Question", "name": "Are paid prompt libraries worth the subscription instead?", "acceptedAnswer": {"@type": "Answer", "text": "That is the wrong comparison. A subscription buys more prompts and better curation, but it does not make a prompt obey its own rules, because the format instruction still has to be written by someone. The cheapest fix is free: append the output contract yourself. If you want a bigger curated set, compare libraries on curation and hosting, not compliance."}}, {"@type": "Question", "name": "How many free prompts should I keep for my own use?", "acceptedAnswer": {"@type": "Answer", "text": "Keep fewer than you think and cut the ones that never fit. Our corpus held 3,259 prompts across three types and 303 were developer-facing, leaving 2541 general text prompts. Most people need a dozen that match recurring jobs; the rest is search overhead. Build your own short list of the prompts that earned their place."}}, {"@type": "Question", "name": "What is the fastest way to test whether a prompt follows its rules?", "acceptedAnswer": {"@type": "Answer", "text": "Write the rule as something you can count. Words, sentences, lines, bullets and characters are all checkable in a second. Our harness scored 54 prompts twice, once as published and once with a contract line, a 54 point swing. If you cannot count the rule, you cannot tell whether the prompt worked. Vague free prompts feel random for that reason."}}]}</script>
 </head>
 <body>
   <header>
@@ -83,11 +83,11 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; fon
 <article>
   <div class="intro">
     <p><strong>Free AI prompts</strong> are everywhere, and almost none of them state the
-    rule that decides whether the answer is usable. We took 46 prompts from
+    rule that decides whether the answer is usable. We took 54 prompts from
     <a href="https://github.com/f/awesome-chatgpt-prompts">the largest open-source prompt library</a>,
     ran each one exactly as it ships, and checked whether the answer obeyed the output rule
-    the prompt itself contains. Only <strong>39%</strong> did. Add one closing line to the
-    same prompt and compliance jumps to <strong>85%</strong>.</p>
+    the prompt itself contains. Only <strong>33%</strong> did. Add one closing line to the
+    same prompt and compliance jumps to <strong>87%</strong>.</p>
     <p>This is the part nobody tells you about free prompt lists. The prompts are free. The
     work of making them fit your job is not, and the first place that bill shows up is a
     forty-line answer when you asked for two sentences.</p>
@@ -97,13 +97,13 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; fon
     <h2>Key takeaways</h2>
     <ul>
       <li>As published, the free prompts in our sample obeyed their own output rule
-      18 times out of 46. The other 28 broke it.</li>
-      <li>Adding one closing output-contract line took compliance from 39% to
-      85%, a 46-point gain, on the same prompts and the same model.</li>
+      18 times out of 54. The other 36 broke it.</li>
+      <li>Adding one closing output-contract line took compliance from 33% to
+      87%, a 54-point gain, on the same prompts and the same model.</li>
       <li>Failures were almost never noise. The median sentence-count overshoot was
-      17 sentences, and the median line-count overshoot was 30
+      28 sentences, and the median line-count overshoot was 30
       lines.</li>
-      <li>The prompts stayed readable: 44 of 46 answers were free of preamble, so
+      <li>The prompts stayed readable: 52 of 54 answers were free of preamble, so
       the problem is format, not noise.</li>
     </ul>
   </div>
@@ -119,7 +119,7 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; fon
   wrote down: the shape of the expected output. So we did not review prompts for taste. We
   counted them.</p>
 
-  <h2>What we measured: 46 prompts, two arms, one model</h2>
+  <h2>What we measured: 54 prompts, two arms, one model</h2>
   <p>The corpus is the <code>prompts.csv</code> file published by the
   <a href="https://github.com/f/awesome-chatgpt-prompts">f/awesome-chatgpt-prompts</a>
   repository, which is also the data behind
@@ -130,7 +130,7 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; fon
   recorded its SHA-256 so the numbers are reproducible against a known snapshot.</p>
   <p>From those rows we kept every text prompt that states a machine-checkable output rule:
   a word limit, a sentence count, a line count, a bullet count, a character limit or a
-  strict output format. That left 46 testable prompts. Anything that could not be scored
+  strict output format. That left 54 testable prompts. Anything that could not be scored
   mechanically was left out rather than judged by eye.</p>
   <p>Every prompt received the same input block: a short product-launch scenario with real
   numbers, consistent with itself, so the model had something specific to rewrite. Each
@@ -142,43 +142,49 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; fon
     <li><strong>Arm B, contract checked.</strong> The same prompt with one added line that
     restates the rule the prompt already contains and asks for the deliverable alone.</li>
   </ul>
-  <p>Ten prompts were dropped from the scored set because the provider never returned a
-  usable answer inside the token ceiling; they are excluded rather than counted as
-  failures, and they are listed at the end of this post.</p>
+  <p>2 prompts were dropped from the scored set because the provider never returned
+  a usable answer inside the token ceiling. They are excluded rather than counted as
+  failures, and every one of them is named below.</p>
 
-  <h2>The result: 39% as published, 85% with one closing line</h2>
-  <p>Arm A obeyed its own rule 18 times in 46. Arm B obeyed it 39 times.
-  That is 21 cells flipping from fail to pass, a 46-point swing, or
-  2.17 times the as-published rate, from adding one sentence to the prompt.</p>
+  <div class="code-block">
+    <span class="label">Excluded from the scored set (2 of 56 candidates)</span>
+30 tweet Project                                chars_le        (no_visible_content)
+Claude prompt: 11-second premium product film   one_line        (no_visible_content)
+  </div>
+
+  <h2>The result: 33% as published, 87% with one closing line</h2>
+  <p>Arm A obeyed its own rule 18 times in 54. Arm B obeyed it 47 times.
+  That is 29 cells flipping from fail to pass, a 54-point swing, or
+  2.61 times the as-published rate, from adding one sentence to the prompt.</p>
 
   <div class="code-block">
     <span class="label">Measured compliance by output rule</span>
-<span class="before">As published (arm A)</span>   39%  (18/46 prompts)
-<span class="after">With one contract line (arm B)</span>   85%  (39/46 prompts)
+<span class="before">As published (arm A)</span>   33%  (18/54 prompts)
+<span class="after">With one contract line (arm B)</span>   87%  (47/54 prompts)
 
 Rule type                  as published      with contract
-Sentence limit             4/14                 13/14
-Single line                2/12                  11/12
+Sentence limit             4/19                 18/19
+Single line                2/14                  13/14
 Word limit                 4/9                   5/9
 Exact bullet count         0/1                   1/1
 
-Model: MiniMax-M2.7   Temperature: 0   Scored prompts: 46   Excluded: 10
+Model: MiniMax-M2.7   Temperature: 0   Scored prompts: 54   Excluded: 2
   </div>
 
   <p>The pattern inside the table is the useful part. Prompts that ask for a bounded
   paragraph or a strict format did comparatively well on their own. Prompts that ask for a
-  single line or a sentence cap were where free prompts broke most often: 12 of the
+  single line or a sentence cap were where free prompts broke most often: 14 of the
   scored prompts wanted one line and only 2 got one. With the contract line
-  attached, 11 of those 12 landed on the rule.</p>
+  attached, 13 of those 14 landed on the rule.</p>
 
   <h2>What actually goes wrong: overruns, not noise</h2>
   <p>The instinct is that a prompt missed its rule because the model misunderstood the
-  request. The data says something duller and more fixable. 26 of the
-  28 as-published failures broke the rule while still reading as a clean
-  deliverable, and 44 answers out of 46 carried no preamble at all. The model was
+  request. The data says something duller and more fixable. 34 of the
+  36 as-published failures broke the rule while still reading as a clean
+  deliverable, and 52 answers out of 54 carried no preamble at all. The model was
   not chatty. It was generous.</p>
   <p>Look at how far over the line the answers went. Among the sentence-limit failures the
-  median overrun was 17 sentences, and among the line-count failures the
+  median overrun was 28 sentences, and among the line-count failures the
   median overrun was 30 lines. The worst single miss asked for
   3312 characters and
   produced 3312. That is not a model that ignored the request. That is a model that
@@ -255,7 +261,7 @@ Output contract: respond with the deliverable only. It must be 20 words or fewer
   no way to test every prompt against every possible input.</p>
   <p>So the practical question is not which free library is best. It is how much of the
   library is actually usable after you add the one line the library left out. For the
-  sample we ran, that was 39% before the line and 85% after it. A library that
+  sample we ran, that was 33% before the line and 87% after it. A library that
   publishes prompts with explicit, checkable output rules would collapse that gap for
   everyone, and that is a better contribution than another two thousand personas.</p>
 
@@ -280,11 +286,11 @@ Output contract: respond with the deliverable only. It must be 20 words or fewer
     </div>
     <div class="faq-item">
       <h3>Why do so many free AI prompts miss their own output rules?</h3>
-      <p>Because most prompts describe a role and a task, then leave the shape of the answer to the model. In our test the as-published arm kept the deliverable clean almost every time but broke its own format rule in 28 of 46 cases. The failures were overruns, not noise: median sentence overshoot 17 sentences, median line overshoot 30 lines.</p>
+      <p>Because most prompts describe a role and a task, then leave the shape of the answer to the model. In our test the as-published arm kept the deliverable clean almost every time but broke its own format rule in 36 of 54 cases. The failures were overruns, not noise: median sentence overshoot 28 sentences, median line overshoot 30 lines.</p>
     </div>
     <div class="faq-item">
       <h3>How do you make a free prompt actually follow its format rule?</h3>
-      <p>Add one output contract line at the end of the prompt. In our test that line moved compliance from 39% to 85%, a gain of 46 percentage points, because it restates the rule where the model reads last. You do not need a better prompt or a longer template. You need the rule moved to a closing instruction.</p>
+      <p>Add one output contract line at the end of the prompt. In our test that line moved compliance from 33% to 87%, a gain of 54 percentage points, because it restates the rule where the model reads last. You do not need a better prompt or a longer template. You need the rule moved to a closing instruction.</p>
     </div>
     <div class="faq-item">
       <h3>Are paid prompt libraries worth the subscription instead?</h3>
@@ -296,14 +302,14 @@ Output contract: respond with the deliverable only. It must be 20 words or fewer
     </div>
     <div class="faq-item">
       <h3>What is the fastest way to test whether a prompt follows its rules?</h3>
-      <p>Write the rule as something you can count. Words, sentences, lines, bullets and characters are all checkable in a second. Our harness scored 46 prompts twice, once as published and once with a contract line, a 46 point swing. If you cannot count the rule, you cannot tell whether the prompt worked. Vague free prompts feel random for that reason.</p>
+      <p>Write the rule as something you can count. Words, sentences, lines, bullets and characters are all checkable in a second. Our harness scored 54 prompts twice, once as published and once with a contract line, a 54 point swing. If you cannot count the rule, you cannot tell whether the prompt worked. Vague free prompts feel random for that reason.</p>
     </div>
   </div>
 
   <h2>The bottom line about free AI prompts</h2>
-  <p>Free AI prompts are worth using, and they are worth measuring. In our test of 46
-  prompts from a 3,259-row open-source library, 39% obeyed their own output
-  rule as published and 85% did after one closing line was added. The prompts were
+  <p>Free AI prompts are worth using, and they are worth measuring. In our test of 54
+  prompts from a 3,259-row open-source library, 33% obeyed their own output
+  rule as published and 87% did after one closing line was added. The prompts were
   not badly written; the rules were just never stated in a position the model treated as
   final. Add the contract line, keep the prompts that still earn their place, and the
   free library becomes a working tool rather than a pile of text to sift.</p>
