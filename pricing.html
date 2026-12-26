@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Pricing — Prompt Helper</title>
-  <meta name="description" content="Simple, transparent pricing for Prompt Helper. Free: 10 prompt enhancements per week plus Memory and a 300-template prompt library. Pro: unlimited enhancements, the full 2,140-template library, A/B variants, plus the App builder, AI agent and Music modes, full history, and Pro access in the Chrome extension too. From $4.99/week, $19.99/month or $199/year. Cancel anytime.">
+  <meta name="description" content="Simple, transparent pricing for Prompt Helper. Free: 10 prompt enhancements per week plus Memory and a 300-template prompt library. Pro: unlimited enhancements, the full 2,140-template library, A/B variants, plus the App builder, AI agent and Music modes, full history, and Pro access in the Chrome extension too. From $4.99/week, $19.99/month or $99/year. Cancel anytime.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -57,7 +57,7 @@
     <div class="plan-switch plan-switch-top" role="radiogroup" aria-label="Billing period">
       <button type="button" role="radio" aria-checked="false" data-plan="weekly">Weekly</button>
       <button type="button" role="radio" aria-checked="false" data-plan="monthly">Monthly</button>
-      <button type="button" role="radio" aria-checked="true" data-plan="annual">Annual<span class="plan-save">Save 17%</span></button>
+      <button type="button" role="radio" aria-checked="true" data-plan="annual">Annual<span class="plan-save">Save 59%</span></button>
     </div>
 
     <div class="plans-grid">
@@ -121,10 +121,10 @@
         <div class="plan-badge plan-badge-recommended" id="pro-badge">Best value</div>
         <h2 class="plan-name">Pro</h2>
         <div class="plan-price">
-          <span class="plan-amount" id="pro-price">$199</span>
+          <span class="plan-amount" id="pro-price">$99</span>
           <span class="plan-period muted" id="pro-period">/year</span>
         </div>
-        <p class="plan-equiv muted" id="pro-equiv" aria-live="polite">$16.58 a month, billed once a year. Save 17%.</p>
+        <p class="plan-equiv muted" id="pro-equiv" aria-live="polite">$8.25 a month, billed once a year. Save 59%.</p>
         
         <p class="plan-includes">Everything in Free, plus:</p>
         <ul class="plan-features">
@@ -264,7 +264,7 @@
             <span class="faq-icon" aria-hidden="true"></span>
           </summary>
           <div class="faq-a">
-            <p>Not currently. Pro is <strong>$4.99/week, $19.99/month or $199/year</strong>, and you can cancel any time. If we ever add a one-time lifetime option, we&rsquo;ll announce it here first.</p>
+            <p>Not currently. Pro is <strong>$4.99/week, $19.99/month or $99/year</strong>, and you can cancel any time. If we ever add a one-time lifetime option, we&rsquo;ll announce it here first.</p>
           </div>
         </details>
 
@@ -364,7 +364,7 @@
   <div class="shell-footer-bottom">© 2026 Prompt Helper. All rights reserved.</div>
 </footer>
   <div class="sticky-upgrade" id="sticky-upgrade" aria-hidden="true">
-    <div class="sticky-upgrade-plan"><strong id="su-name">Pro &middot; Annual</strong><span id="su-price">$199/year</span></div>
+    <div class="sticky-upgrade-plan"><strong id="su-name">Pro &middot; Annual</strong><span id="su-price">$99/year</span></div>
     <button type="button" class="btn btn-primary" id="su-btn" tabindex="-1">Upgrade to Pro</button>
   </div>
   <script src="/auth-config.js?v=2"></script>
@@ -377,7 +377,7 @@
       var PLANS = {
         weekly:  { price: '$4.99',  period: '/week',  equiv: '' },
         monthly: { price: '$19.99', period: '/month', equiv: '' },
-        annual:  { price: '$199',   period: '/year',  equiv: '$16.58 a month, billed once a year. Save 17%.' }
+        annual:  { price: '$99',    period: '/year',  equiv: '$8.25 a month, billed once a year. Save 59%.' }
       };
       var btns = document.querySelectorAll('.plan-switch [data-plan]');
       function pick(p) {

@@ -8,7 +8,7 @@
       if (typeof PRICE_IDS === 'object') {
         if (priceId === PRICE_IDS.weekly) return '$4.99 per week';
         if (priceId === PRICE_IDS.monthly) return '$19.99 per month';
-        if (priceId === PRICE_IDS.annual) return '$199 per year';
+        if (priceId === PRICE_IDS.annual) return '$99 per year';
       }
     } catch (e) {}
     return '';
