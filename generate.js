@@ -2,7 +2,7 @@
 const BACKEND_URL = 'https://api-clyep56cdq-uc.a.run.app';
 const STRIPE_MONTHLY_PRICE_ID = 'price_1SuFV7GdisCqoeFIRmlo7yb2';
 const STRIPE_WEEKLY_PRICE_ID = 'price_1UWcHNGdisCqoeFID7u5xd2H';   // $4.99 / week
-const STRIPE_ANNUAL_PRICE_ID = 'price_1UqveaGdisCqoeFI9iwuleVA';   // $99 / year
+const STRIPE_ANNUAL_PRICE_ID = 'price_1UqveaGdisCqoeFI9iwuleVA';   // $99.99 / year
 // Stripe-hosted customer portal login (email sign-in). Fallback for portal().
 const STRIPE_PORTAL_LOGIN_URL = 'https://billing.stripe.com/p/login/bJe28racM6RSgzC1cT7AI00';
 const PRICE_IDS = { weekly: STRIPE_WEEKLY_PRICE_ID, monthly: STRIPE_MONTHLY_PRICE_ID, annual: STRIPE_ANNUAL_PRICE_ID };
