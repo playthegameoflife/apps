@@ -316,6 +316,14 @@
       "slug": "blog-chatgpt-ctrl-f-not-working-2026",
       "primary_keyword": "ctrl f does not work on chatgpt",
       "published": "2026-12-30"
+    },
+    {
+      "slug": "blog-prompt-engineering-test-set-evaluation.html",
+      "title": "Prompt Engineering Without a Test Set: Stop Vibes-Tuning",
+      "primary_keyword": "prompt engineering without a test set",
+      "topic": "prompt evaluation / golden test set / vibes-tuning",
+      "published": "2026-12-31",
+      "url": "https://promptgenerator.fyi/blog-prompt-engineering-test-set-evaluation.html"
     }
   ]
 }
