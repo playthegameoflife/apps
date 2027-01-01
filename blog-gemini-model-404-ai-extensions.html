@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs</title>
+  <meta name="description" content="Gemini model 404 in an AI extension? Your API key is usually fine. Learn why hard-coded model IDs break, what Google's deprecations say, and how to fix it.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://promptgenerator.fyi/blog-gemini-model-404-ai-extensions.html">
+  <meta property="og:title" content="Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs">
+  <meta property="og:description" content="Gemini model 404 in an AI extension? Your API key is usually fine. Learn why hard-coded model IDs break, what Google's deprecations say, and how to fix it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://promptgenerator.fyi/blog-gemini-model-404-ai-extensions.html">
+  <meta property="og:site_name" content="Prompt Helper">
+  <meta property="og:image" content="https://promptgenerator.fyi/og-phg.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs">
+  <meta name="twitter:description" content="Gemini model 404 in an AI extension? Your API key is usually fine. Learn why hard-coded model IDs break, what Google's deprecations say, and how to fix it.">
+  <meta name="twitter:image" content="https://promptgenerator.fyi/og-phg.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1a1a2e; background: #f8f9fc; max-width: 760px; margin: 0 auto; padding: 20px; }
+header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 36px 32px; border-radius: 12px; margin-bottom: 32px; }
+header h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: #ffffff; }
+.meta { font-size: 0.85rem; opacity: 0.8; color: rgba(255,255,255,0.85); }
+nav { margin: 0 0 26px; font-size: 0.9rem; }
+nav a { color: #4f46e5; text-decoration: none; }
+.intro { font-size: 1.04rem; color: #374151; margin-bottom: 28px; padding: 20px; background: #eef2ff; border-left: 4px solid #4f46e5; border-radius: 0 8px 8px 0; }
+h2 { font-size: 1.25rem; color: #1a1a2e; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+h3 { font-size: 1.05rem; color: #3730a3; margin: 22px 0 10px; }
+p { margin-bottom: 14px; color: #374151; }
+ul, ol { margin: 14px 0 18px 26px; }
+li { margin-bottom: 8px; color: #374151; }
+strong { color: #1a1a2e; }
+a { color: #4f46e5; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code-block { background: #1e293b; color: #e2e8f0; padding: 18px 20px; border-radius: 8px; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 0.85rem; overflow-x: auto; }
+.code-block .label { color: #94a3b8; font-size: 0.75rem; margin-bottom: 10px; display: block; text-transform: uppercase; letter-spacing: 0.05em; }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.comparison-box { padding: 18px; border-radius: 8px; font-size: 0.9rem; }
+.comparison-box.bad { background: #fef2f2; border: 1px solid #fecaca; }
+.comparison-box.good { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.comparison-box h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.comparison-box.bad h4 { color: #dc2626; }
+.comparison-box.good h4 { color: #16a34a; }
+.key-takeaways { background: #eff6ff; border: 1px solid #bfdbfe; padding: 20px 22px; border-radius: 8px; margin: 24px 0; }
+.key-takeaways h2 { color: #1d4ed8; border: none; margin-top: 0; font-size: 1rem; padding-bottom: 0; }
+.key-takeaways ul { margin: 10px 0 0; }
+.cta-box { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 28px; border-radius: 12px; margin: 36px 0; }
+.cta-box h2 { color: white; border: none; padding: 0; margin: 0 0 10px; font-size: 1.2rem; }
+.cta-box p { color: rgba(255,255,255,0.9); margin-bottom: 14px; }
+.cta-box a { background: white; color: #4f46e5; padding: 10px 20px; border-radius: 6px; font-weight: 600; display: inline-block; }
+.cta-box a:hover { background: #f8f9fc; text-decoration: none; }
+.faq { margin-top: 40px; }
+.faq-item { margin-bottom: 24px; background: #f9fafb; padding: 20px 22px; border-radius: 8px; border: 1px solid #e5e7eb; }
+.faq-item h3 { margin-top: 0; font-size: 1rem; color: #3730a3; }
+.faq-item p { margin-bottom: 0; }
+blockquote { font-style: italic; color: #6b7280; border-left: 3px solid #d1d5db; padding-left: 16px; margin: 20px 0; }
+.sources { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 18px 22px; margin: 28px 0; }
+.sources h3 { margin-top: 0; }
+.sources li { font-size: 0.9rem; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 0.85rem; color: #6b7280; text-align: center; }
+@media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } header h1 { font-size: 1.3rem; } }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs", "description": "Gemini model 404 in an AI extension? Your API key is usually fine. Learn why hard-coded model IDs break, what Google's deprecations say, and how to fix it.", "url": "https://promptgenerator.fyi/blog-gemini-model-404-ai-extensions.html", "mainEntityOfPage": {"@id": "https://promptgenerator.fyi/blog-gemini-model-404-ai-extensions.html"}, "image": "https://promptgenerator.fyi/og-phg.png", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Prompt Helper", "url": "https://promptgenerator.fyi/"}, "publisher": {"@type": "Organization", "name": "Prompt Helper", "url": "https://promptgenerator.fyi/"}, "wordCount": 1835, "articleSection": "AI & Prompts"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What causes a Gemini model 404 error in a Chrome extension?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a hard-coded model string inside the extension. Google retires or limits model IDs on a published schedule, so an extension that still sends an old ID gets a 404 NOT_FOUND response. The API key can be valid and billing active; the model name itself is what the server rejects."}}, {"@type": "Question", "name": "Does a Gemini model 404 mean my API key is invalid?", "acceptedAnswer": {"@type": "Answer", "text": "No. An invalid or missing key normally produces a 400, 401, or 403 authentication error, not a 404 for a specific model path. If the error names a model such as gemini-2.5-flash, the request reached Google's API and was authenticated, but that model ID is not available to your project or account."}}, {"@type": "Question", "name": "How do I fix a Gemini model 404 without changing extensions?", "acceptedAnswer": {"@type": "Answer", "text": "First check Google's current Gemini deprecations page to see the replacement model. If the extension exposes a model picker, switch to a supported current model. If the ID is hard-coded with no setting, you cannot fix it from the browser; disable the extension, or contact the developer for an update that reads the live model catalogue."}}, {"@type": "Question", "name": "Why did gemini-2.5-flash stop working for new users?", "acceptedAnswer": {"@type": "Answer", "text": "Google limited access to Gemini 2.5 models for accounts that had not actively used them and marked gemini-2.5-flash as deprecated. Google's deprecations page now states that API requests to gemini-2.5-flash automatically route to gemini-3.5-flash-lite. An extension pinned to that old string can still surface the original 404 to users who hit the restriction."}}, {"@type": "Question", "name": "How can I tell whether an extension uses hard-coded model IDs?", "acceptedAnswer": {"@type": "Answer", "text": "Look for a model selector or a custom model field in settings. Check the listing's last updated date and changelog for model migrations. In Chrome's Developer Tools Network tab, trigger an enhancement and inspect the request body for a model field; a fixed string that never changes signals hard-coding."}}, {"@type": "Question", "name": "How does Prompt Helper handle Gemini model changes?", "acceptedAnswer": {"@type": "Answer", "text": "Prompt Helper is a prompt enhancer with free and Pro tiers; its live pricing page lists 10 enhancements a week on Free, unlimited on Pro at $99.99 a year, and one subscription covering the website and Chrome extension. It is not a bring-your-own-Gemini-key tool, so you do not manage upstream model IDs."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://promptgenerator.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://promptgenerator.fyi/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs", "item": "https://promptgenerator.fyi/blog-gemini-model-404-ai-extensions.html"}]}]}</script>
+</head>
+<body>
+  <header>
+    <h1>Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs</h1>
+    <div class="meta">January 1, 2027 &middot; 7 min read &middot; Prompt Helper</div>
+  </header>
+  <nav>
+    <a href="/">Home</a> &middot; <a href="/blog.html">Blog</a> &middot; <a href="/library">Prompt Library</a> &middot; <a href="/pricing">Pricing</a>
+  </nav>
+  <main>
+  <article>
+
+  <div class="intro">
+    <p><strong>"When I configure my Google Gemini API key, the extension returns this error: 404 NOT_FOUND: The model gemini-2.5-flash is no longer available to new users."</strong></p>
+    <p>A Gemini model 404 in a prompt extension is one of the most misleading errors in AI tooling. It looks like a broken API key or a billing problem, so users regenerate keys, re-enable billing, and reinstall the extension. The real culprit is usually a model name that was baked into the extension months ago and later retired or restricted by Google.</p>
+    <p>This guide explains what that 404 actually means, why bring-your-own-key (BYOK) extensions are exposed to it, and the exact checks to run before you blame your key. Every claim below is tied to Google's published deprecation documentation or to verbatim user reports from the 28 December 2026 Prompt Helper customer-pain corpus.</p>
+  </div>
+
+  <div class="key-takeaways">
+    <h2>Key takeaways</h2>
+    <ul>
+      <li>A Gemini model 404 is a model-availability error, not an authentication failure; a bad key normally returns 400, 401, or 403.</li>
+      <li>Google's <a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini deprecations page</a> confirms <code>gemini-2.5-flash</code> is deprecated and its API requests now route to <code>gemini-3.5-flash-lite</code>.</li>
+      <li>Extensions that hard-code a model string break for users on the wrong side of a deprecation even when their key and billing are healthy.</li>
+      <li>The <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">Gemini on Google Cloud model versions guide</a> explains how version aliases and deprecation dates work for API consumers.</li>
+      <li>Check the error text, Google's deprecations page, and the extension's model setting before regenerating credentials.</li>
+      <li>If the model ID is not configurable, only a developer update can fix it — no browser setting will.</li>
+    </ul>
+  </div>
+
+  <h2>What a Gemini model 404 actually says</h2>
+
+  <p>Read the error literally. <code>404 NOT_FOUND: The model gemini-2.5-flash is no longer available to new users</code> contains two useful facts. First, your request reached Google's Gemini API and was recognized; otherwise you would see an authentication or network error. Second, the specific resource named in the path — the model — is unavailable for your project or account.</p>
+
+  <p>In the 28 December 2026 customer-pain corpus, one Chrome Web Store reviewer reported exactly that string after configuring a Google Gemini API key in an AI extension. The wording is not random: Google has been narrowing access to older Gemini 2.5 models while moving developers to newer versions. When an extension keeps sending an old model name, some accounts receive a 404 even though the key itself is valid.</p>
+
+  <div class="comparison">
+    <div class="comparison-box bad">
+      <h4>Authentication error</h4>
+      <p>Typical codes: 400, 401, 403. Message mentions API key not valid, permission denied, or billing not enabled. Fixing the key or project usually resolves it.</p>
+    </div>
+    <div class="comparison-box good">
+      <h4>Gemini model 404</h4>
+      <p>Code 404 NOT_FOUND with a model name in the message. Your key worked well enough to reach the model endpoint; the model ID itself is retired, restricted, or unavailable to new projects.</p>
+    </div>
+  </div>
+
+  <h3>Why Google's model catalogue moves</h3>
+
+  <p>Google publishes a <a href="https://ai.google.dev/gemini-api/docs/deprecations">deprecations page</a> listing shutdown dates, deprecation notices, and automatic routing from older model IDs to replacements. That page now states that <code>gemini-2.5-flash</code> is deprecated, is no longer available to select in Google AI Studio, and that API requests to it automatically route to <code>gemini-3.5-flash-lite</code>. The <a href="https://ai.google.dev/gemini-api/docs/models">Gemini models page</a> similarly marks older generations as deprecated or shut down, with dated migration targets.</p>
+
+  <p>That is good practice for the API ecosystem, but it creates a specific failure mode for browser extensions. A model string that worked when an extension shipped can become stale while the extension sits unchanged in the Chrome Web Store. Users who installed it later — or who created a fresh Google Cloud project — hit the restriction first.</p>
+
+  <div class="code-block">
+    <span class="label">What the failing request looks like</span>
+POST https://generativelanguage.googleapis.com/v1beta/models/<strong>gemini-2.5-flash</strong>:generateContent
+Authorization: AIza... (valid key)
+Response: 404 NOT_FOUND — The model gemini-2.5-flash is no longer available to new users
+  </div>
+
+  <h2>Why BYOK prompt extensions are especially exposed</h2>
+
+  <p>Extensions that ask you to paste a Google Gemini API key often do one of two things: they call a model name chosen by the developer in code, or they expose a dropdown populated from a live model list. The first approach is cheaper to build and works until Google changes the catalogue. The second costs more to maintain but survives deprecations because the user can pick a supported model.</p>
+
+  <p>Hard-coding is attractive because a single string keeps the extension simple: one text field for the key, one hidden constant for the model. The cost is externalised to users. When the model is retired or limited, the reviewer leaves a one-star review saying the extension "doesn't work," the developer may not notice for weeks, and the user has no in-app control to fix it. The Gemini model 404 is therefore a maintenance symptom, not a user configuration mistake.</p>
+
+  <h3>The 60-second diagnosis</h3>
+
+  <ol>
+    <li><strong>Read the model name in the error.</strong> If a specific ID appears, the failure is about that model, not your key.</li>
+    <li><strong>Check <a href="https://ai.google.dev/gemini-api/docs/deprecations">Google's deprecations page</a></strong> for that exact ID and its listed replacement.</li>
+    <li><strong>Open the extension's settings.</strong> Look for a model selector or a custom model field. If present, choose a current documented model and retry.</li>
+    <li><strong>Verify the key separately</strong> only if the error does not name a model. Use a minimal request against a current model to isolate key and billing issues.</li>
+    <li><strong>If there is no model setting,</strong> stop regenerating keys. The extension needs an update from its developer.</li>
+  </ol>
+
+  <p>For developers, the durable fix is to stop embedding a fixed model string in shipped code. Query the model catalogue or expose a configurable model field, surface upstream error text clearly instead of a generic "optimization failed," and publish a dated compatibility note. Google's documentation already provides the migration targets; an extension only has to read them rather than assume them.</p>
+
+  <h2>What to do when the extension has no model setting</h2>
+
+  <p>If the model ID is buried in the extension bundle, your options are practical rather than technical. Check the Chrome Web Store listing for a last-updated date and a changelog mentioning Gemini model updates. Search the developer's support page or GitHub issues for the exact 404 string — if it is widespread, there is usually an open thread and sometimes a beta fix. If the extension is unmaintained, remove your API key from its settings before uninstalling it so a stale credential is not left sitting in browser storage.</p>
+
+  <p>It is also worth asking whether you need to supply a key at all. BYOK extensions shift model maintenance onto you: you manage the key, the quota, and the model migration. Managed prompt enhancers take on that upstream work. <a href="/pricing">Prompt Helper's pricing page</a> states 10 enhancements a week on the free tier after sign-in, unlimited enhancements on Pro at $99.99 a year, and one subscription covering both the website and the Chrome extension, with no card required for Free. That removes the need to wire a personal Gemini key into a browser extension in the first place.</p>
+
+  <h2>How to avoid the next model-ID surprise</h2>
+
+  <p>Model churn is not a one-off event. Google's deprecation schedule lists multiple models with shutdown dates and automatic routing, and other providers retire models on their own timelines. A short checklist keeps you from getting caught again:</p>
+
+  <ul>
+    <li>Prefer extensions with a visible model picker over ones that hide the model behind a single API-key field.</li>
+    <li>Check the listing's last-updated date before trusting a BYOK tool with a key.</li>
+    <li>Bookmark the provider's deprecations page and check it when an AI tool suddenly returns 404.</li>
+    <li>Use a scoped key with the narrowest permissions and rotate it if you stop using an extension.</li>
+    <li>Keep a plain-text copy of important prompts outside any extension's storage so a broken tool never blocks your work.</li>
+  </ul>
+
+  <div class="cta-box">
+    <h2>Enhance prompts without managing API keys</h2>
+    <p>Prompt Helper runs on the website and in the Chrome extension with no bring-your-own Gemini key to maintain: 10 enhancements a week on Free after sign-in, and unlimited on Pro at $99.99 a year across both surfaces.</p>
+    <p><a href="/pricing">See Prompt Helper pricing →</a></p>
+  </div>
+
+  <div class="sources">
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://ai.google.dev/gemini-api/docs/deprecations">Google AI for Developers — Gemini deprecations</a> (gemini-2.5-flash deprecation and routing to gemini-3.5-flash-lite)</li>
+      <li><a href="https://ai.google.dev/gemini-api/docs/models">Google AI for Developers — Gemini API models</a></li>
+      <li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">Google Cloud — Model versions and lifecycle</a></li>
+      <li><a href="https://www.promptingguide.ai/prompts/evaluation">Prompt Engineering Guide — LLM Evaluation</a></li>
+      <li><a href="https://promptgenerator.fyi/pricing">Prompt Helper — live pricing and free-tier terms</a></li>
+      <li>User report quoted verbatim from the 28 December 2026 Prompt Helper customer-pain corpus (Chrome Web Store review, 1–2 star).</li>
+    </ul>
+  </div>
+
+  <div class="faq">
+    <h2>Frequently asked questions about Gemini model 404 errors</h2>
+    <div class="faq-item"><h3>What causes a Gemini model 404 error in a Chrome extension?</h3><p>Usually a hard-coded model string inside the extension. Google retires or limits model IDs on a published schedule, so an extension that still sends an old ID gets a 404 NOT_FOUND response. The API key can be valid and billing active; the model name itself is what the server rejects.</p></div>
+    <div class="faq-item"><h3>Does a Gemini model 404 mean my API key is invalid?</h3><p>No. An invalid or missing key normally produces a 400, 401, or 403 authentication error, not a 404 for a specific model path. If the error names a model such as gemini-2.5-flash, the request reached Google's API and was authenticated, but that model ID is not available to your project or account.</p></div>
+    <div class="faq-item"><h3>How do I fix a Gemini model 404 without changing extensions?</h3><p>First check Google's current Gemini deprecations page to see the replacement model. If the extension exposes a model picker, switch to a supported current model. If the ID is hard-coded with no setting, you cannot fix it from the browser; disable the extension, or contact the developer for an update that reads the live model catalogue.</p></div>
+    <div class="faq-item"><h3>Why did gemini-2.5-flash stop working for new users?</h3><p>Google limited access to Gemini 2.5 models for accounts that had not actively used them and marked gemini-2.5-flash as deprecated. Google's deprecations page now states that API requests to gemini-2.5-flash automatically route to gemini-3.5-flash-lite. An extension pinned to that old string can still surface the original 404 to users who hit the restriction.</p></div>
+    <div class="faq-item"><h3>How can I tell whether an extension uses hard-coded model IDs?</h3><p>Look for a model selector or a custom model field in settings. Check the listing's last updated date and changelog for model migrations. In Chrome's Developer Tools Network tab, trigger an enhancement and inspect the request body for a model field; a fixed string that never changes signals hard-coding.</p></div>
+    <div class="faq-item"><h3>How does Prompt Helper handle Gemini model changes?</h3><p>Prompt Helper is a prompt enhancer with free and Pro tiers; its live pricing page lists 10 enhancements a week on Free, unlimited on Pro at $99.99 a year, and one subscription covering the website and Chrome extension. It is not a bring-your-own-Gemini-key tool, so you do not manage upstream model IDs.</p></div>
+  </div>
+
+  <h2>The bottom line on Gemini model 404</h2>
+
+  <p>A Gemini model 404 in an AI extension almost never means your key is broken. It means a model name baked into the tool has fallen out of step with Google's live catalogue. Check the model ID in the error, compare it with Google's deprecations page, and switch to a supported model if the extension lets you. If it does not, the fix belongs to the developer — and choosing a managed enhancer avoids the whole class of problem.</p>
+
+  </article>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> &middot; <a href="/blog.html">Back to Blog</a> &middot; <a href="/pricing">Pricing</a></p>
+    <p>Published January 1, 2027 &middot; Prompt Helper</p>
+  </footer>
+</body>
+</html>
