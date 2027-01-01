@@ -324,6 +324,14 @@
       "topic": "prompt evaluation / golden test set / vibes-tuning",
       "published": "2026-12-31",
       "url": "https://promptgenerator.fyi/blog-prompt-engineering-test-set-evaluation.html"
+    },
+    {
+      "slug": "blog-gemini-model-404-ai-extensions.html",
+      "title": "Gemini Model 404 in AI Extensions: Fix Hard-Coded IDs",
+      "primary_keyword": "gemini model 404",
+      "topic": "stale model ID / Gemini deprecation / BYOK extension error",
+      "published": "2027-01-01",
+      "url": "https://promptgenerator.fyi/blog-gemini-model-404-ai-extensions.html"
     }
   ]
 }
